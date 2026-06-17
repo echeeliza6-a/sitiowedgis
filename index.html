@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard Farmacéutico MINSA PRO</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+:root{
+--primary:#0f766e;
+--secondary:#14b8a6;
+--danger:#dc2626;
+--warning:#f59e0b;
+--success:#16a34a;
+--bg:#f1f5f9;
+--card:#ffffff;
+--border:#dbe2ea;
+}
+
+body{
+background:var(--bg);
+color:#1e293b;
+padding-bottom:100px;
+transition:.3s;
+}
+
+.dark{
+background:#0f172a;
+color:white;
+}
+
+.dark .card,
+.dark .item,
+.dark .bottom-nav,
+.dark .modal-content,
+.dark input,
+.dark select{
+background:#1e293b;
+color:white;
+border-color:#334155;
+}
+
+header{
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+padding:24px;
+color:white;
+}
+
+.header-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.avatar{
+width:55px;
+height:55px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid white;
+}
+
+.container{
+padding:18px;
+}
+
+.section-page{
+display:none;
+}
+
+.section-page.active{
+display:block;
+}
+
+.card{
+background:rgba(255,255,255,.75);
+backdrop-filter:blur(10px);
+padding:20px;
+border-radius:22px;
+margin-bottom:18px;
+border:1px solid rgba(255,255,255,.3);
+box-shadow:0 10px 30px rgba(0,0,0,.05);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-3px);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:16px;
+}
+
+.kpi{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.kpi h2{
+font-size:34px;
+margin-top:8px;
+}
+
+.kpi i{
+font-size:38px;
+}
+
+.green{color:var(--success);}
+.red{color:var(--danger);}
+.orange{color:var(--warning);}
+
+.actions{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:14px;
+margin-top:18px;
+}
+
+.btn{
+border:none;
+padding:15px;
+border-radius:16px;
+font-weight:700;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+transition:.2s;
+}
+
+.btn:hover{
+transform:scale(1.02);
+}
+
+.btn-primary{
+background:var(--primary);
+color:white;
+}
+
+.btn-secondary{
+background:white;
+}
+
+.btn-danger{
+background:var(--danger);
+color:white;
+}
+
+.inventory{
+display:flex;
+flex-direction:column;
+gap:14px;
+}
+
+.item{
+background:white;
+padding:18px;
+border-radius:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+border:1px solid var(--border);
+}
+
+.badge{
+padding:8px 14px;
+border-radius:999px;
+font-size:13px;
+font-weight:700;
+}
+
+.success{
+background:#dcfce7;
+color:#166534;
+}
+
+.warning{
+background:#fef3c7;
+color:#92400e;
+}
+
+.danger{
+background:#fee2e2;
+color:#991b1b;
+}
+
+input,select{
+width:100%;
+padding:14px;
+border-radius:14px;
+border:1px solid var(--border);
+margin-top:10px;
+}
+
+.categories{
+display:flex;
+gap:10px;
+overflow:auto;
+margin-bottom:18px;
+}
+
+.category{
+padding:10px 16px;
+background:white;
+border-radius:999px;
+cursor:pointer;
+border:1px solid var(--border);
+white-space:nowrap;
+}
+
+.active-category{
+background:var(--primary);
+color:white;
+}
+
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:white;
+display:flex;
+justify-content:space-around;
+padding:10px 0;
+border-top:1px solid var(--border);
+}
+
+.nav-item{
+display:flex;
+flex-direction:column;
+align-items:center;
+font-size:12px;
+cursor:pointer;
+}
+
+.nav-item.active{
+color:var(--primary);
+font-weight:700;
+}
+
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.5);
+display:none;
+align-items:center;
+justify-content:center;
+padding:20px;
+z-index:999;
+}
+
+.modal.active{
+display:flex;
+}
+
+.modal-content{
+background:white;
+padding:24px;
+border-radius:22px;
+width:100%;
+max-width:500px;
+}
+
+.modal-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.close-btn{
+width:40px;
+height:40px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+}
+
+.form-space{
+display:flex;
+flex-direction:column;
+gap:14px;
+}
+
+#toast{
+position:fixed;
+top:20px;
+right:20px;
+background:var(--primary);
+color:white;
+padding:14px 20px;
+border-radius:12px;
+display:none;
+z-index:99999;
+}
+
+.profile{
+display:flex;
+flex-direction:column;
+gap:16px;
+align-items:center;
+}
+
+.profile-avatar{
+width:110px;
+height:110px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid var(--primary);
+}
+
+.info-box{
+width:100%;
+background:#f8fafc;
+padding:16px;
+border-radius:16px;
+}
+
+.chart-container{
+height:300px;
+}
+
+.alert-card{
+border-left:6px solid var(--danger);
+}
+
+.system-status{
+background:#dcfce7;
+color:#166534;
+padding:14px;
+border-radius:14px;
+font-weight:700;
+margin-top:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="toast"></div>
+
+<header>
+
+<div class="header-top">
+
+<div>
+<h1>Panel Farmacéutico</h1>
+<p>MINSA - Sistema Inteligente</p>
+</div>
+
+<img src="https://i.pravatar.cc/100"
+class="avatar"
+id="headerAvatar">
+
+</div>
+
+</header>
+
+<div class="container">
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="section-page active">
+
+<div class="grid">
+
+<div class="card">
+<div class="kpi">
+<div>
+<p>Total medicamentos</p>
+<h2 id="totalMedicines">0</h2>
+</div>
+<i class="ti ti-pill green"></i>
+</div>
+</div>
+
+<div class="card">
+<div class="kpi">
+<div>
+<p>Stock crítico</p>
+<h2 id="criticalStock">0</h2>
+</div>
+<i class="ti ti-alert-circle red"></i>
+</div>
+</div>
+
+<div class="card">
+<div class="kpi">
+<div>
+<p>Productos agotados</p>
+<h2 id="emptyStock">0</h2>
+</div>
+<i class="ti ti-package-off orange"></i>
+</div>
+</div>
+
+</div>
+
+<div class="system-status">
+🟢 Sistema conectado correctamente
+</div>
+
+<div class="actions">
+
+<button class="btn btn-primary"
+onclick="openModal('registerModal')">
+<i class="ti ti-plus"></i>
+Registrar medicamento
+</button>
+
+<button class="btn btn-secondary"
+onclick="openModal('stockModal')">
+<i class="ti ti-refresh"></i>
+Actualizar stock
+</button>
+
+<button class="btn btn-secondary"
+onclick="openModal('lotModal')">
+<i class="ti ti-package"></i>
+Registrar lote
+</button>
+
+<button class="btn btn-danger"
+onclick="openModal('deleteModal')">
+<i class="ti ti-trash"></i>
+Eliminar producto
+</button>
+
+</div>
+
+</div>
+
+<!-- INVENTARIO -->
+
+<div id="inventario" class="section-page">
+
+<div class="card">
+<input type="text"
+id="searchMedicine"
+placeholder="Buscar medicamento...">
+</div>
+
+<div class="categories">
+
+<div class="category active-category"
+onclick="filterCategory('all',this)">
+Todos
+</div>
+
+<div class="category"
+onclick="filterCategory('analgesico',this)">
+Analgésicos
+</div>
+
+<div class="category"
+onclick="filterCategory('antibiotico',this)">
+Antibióticos
+</div>
+
+<div class="category"
+onclick="filterCategory('vacuna',this)">
+Vacunas
+</div>
+
+</div>
+
+<div class="inventory" id="inventoryList">
+
+</div>
+
+</div>
+
+<!-- ALERTAS -->
+
+<div id="alertas" class="section-page">
+
+<div id="alertsContainer"></div>
+
+</div>
+
+<!-- REPORTES -->
+
+<div id="reportes" class="section-page">
+
+<div class="card">
+
+<h3>Estadísticas generales</h3>
+
+<br>
+
+<p>Total medicamentos:
+<strong id="reportTotal">0</strong>
+</p>
+
+<br>
+
+<p>Stock crítico:
+<strong id="reportCritical">0</strong>
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Seguimiento de movimientos</h3>
+
+<ul id="historyList"
+style="margin-top:14px;padding-left:20px;">
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3>Gráfico de stock</h3>
+
+<div class="chart-container">
+<canvas id="stockChart"></canvas>
+</div>
+
+</div>
+
+</div>
+
+<!-- PERFIL -->
+
+<div id="perfil" class="section-page">
+
+<div class="card profile">
+
+<img src="https://i.pravatar.cc/200"
+class="profile-avatar"
+id="profileAvatar">
+
+<input type="file"
+id="uploadAvatar"
+accept="image/*">
+
+<div class="info-box">
+
+<strong>Nombre completo</strong>
+
+<input type="text"
+value="Carlos Mendoza">
+
+</div>
+
+<div class="info-box">
+
+<strong>Correo institucional</strong>
+
+<input type="email"
+value="carlos@minsa.gob.pe">
+
+</div>
+
+<div class="info-box">
+
+<strong>Cargo</strong>
+
+<input type="text"
+value="Administrador farmacéutico">
+
+</div>
+
+<div class="info-box">
+
+<strong>Sede hospitalaria</strong>
+
+<input type="text"
+value="MINSA Talara">
+
+</div>
+
+<div class="info-box">
+
+<strong>Turno</strong>
+
+<select>
+<option>Mañana</option>
+<option>Tarde</option>
+<option>Noche</option>
+</select>
+
+</div>
+
+<div class="info-box">
+
+<strong>Nivel de acceso</strong>
+
+<select>
+<option>Administrador</option>
+<option>Supervisor</option>
+<option>Técnico</option>
+</select>
+
+</div>
+
+<div class="info-box">
+
+<strong>Última conexión</strong>
+
+<input type="text"
+value="14/05/2026 - 08:45 AM">
+
+</div>
+
+<button class="btn btn-primary"
+onclick="toggleTheme()">
+
+Modo oscuro
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- NAV -->
+
+<div class="bottom-nav">
+
+<div class="nav-item active"
+onclick="showSection('dashboard',this)">
+<i class="ti ti-layout-dashboard"></i>
+Dashboard
+</div>
+
+<div class="nav-item"
+onclick="showSection('inventario',this)">
+<i class="ti ti-package"></i>
+Inventario
+</div>
+
+<div class="nav-item"
+onclick="showSection('alertas',this)">
+<i class="ti ti-bell"></i>
+Alertas
+</div>
+
+<div class="nav-item"
+onclick="showSection('reportes',this)">
+<i class="ti ti-chart-bar"></i>
+Reportes
+</div>
+
+<div class="nav-item"
+onclick="showSection('perfil',this)">
+<i class="ti ti-user"></i>
+Perfil
+</div>
+
+</div>
+
+<!-- MODALES -->
+
+<div class="modal" id="registerModal">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h2>Registrar medicamento</h2>
+
+<button class="close-btn"
+onclick="closeModal('registerModal')">
+×
+</button>
+
+</div>
+
+<form class="form-space"
+onsubmit="addMedicine(event)">
+
+<input type="text"
+id="medicineName"
+placeholder="Nombre"
+required>
+
+<select id="medicineCategory">
+
+<option value="analgesico">
+Analgésico
+</option>
+
+<option value="antibiotico">
+Antibiótico
+</option>
+
+<option value="vacuna">
+Vacuna
+</option>
+
+</select>
+
+<input type="number"
+id="medicineStock"
+placeholder="Stock"
+required>
+
+<input type="text"
+id="medicineLot"
+placeholder="Lote"
+required>
+
+<button class="btn btn-primary">
+Guardar
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- STOCK -->
+
+<div class="modal" id="stockModal">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h2>Actualizar stock</h2>
+
+<button class="close-btn"
+onclick="closeModal('stockModal')">
+×
+</button>
+
+</div>
+
+<form class="form-space"
+onsubmit="updateStock(event)">
+
+<select id="stockMedicine"></select>
+
+<input type="number"
+id="newStock"
+placeholder="Nuevo stock"
+required>
+
+<button class="btn btn-primary">
+Actualizar
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- LOTE -->
+
+<div class="modal" id="lotModal">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h2>Registrar lote</h2>
+
+<button class="close-btn"
+onclick="closeModal('lotModal')">
+×
+</button>
+
+</div>
+
+<form class="form-space"
+onsubmit="registerLot(event)">
+
+<select id="lotMedicine"></select>
+
+<input type="text"
+id="newLot"
+placeholder="Nuevo lote"
+required>
+
+<button class="btn btn-primary">
+Guardar lote
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- ELIMINAR -->
+
+<div class="modal" id="deleteModal">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h2>Eliminar producto</h2>
+
+<button class="close-btn"
+onclick="closeModal('deleteModal')">
+×
+</button>
+
+</div>
+
+<form class="form-space"
+onsubmit="deleteMedicine(event)">
+
+<select id="deleteMedicineSelect"></select>
+
+<button class="btn btn-danger">
+Eliminar
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+const medicines = [
+
+{
+name:'Paracetamol',
+category:'analgesico',
+stock:50,
+lot:'A-101'
+},
+
+{
+name:'Ibuprofeno',
+category:'analgesico',
+stock:25,
+lot:'A-102'
+},
+
+{
+name:'Amoxicilina',
+category:'antibiotico',
+stock:4,
+lot:'B-201'
+},
+
+{
+name:'Azitromicina',
+category:'antibiotico',
+stock:2,
+lot:'B-202'
+},
+
+{
+name:'Vacuna COVID',
+category:'vacuna',
+stock:40,
+lot:'C-301'
+},
+
+{
+name:'Vacuna Influenza',
+category:'vacuna',
+stock:0,
+lot:'C-302'
+}
+
+];
+
+function showSection(id,element){
+
+document.querySelectorAll('.section-page')
+.forEach(section=>{
+section.classList.remove('active');
+});
+
+document.getElementById(id)
+.classList.add('active');
+
+document.querySelectorAll('.nav-item')
+.forEach(item=>{
+item.classList.remove('active');
+});
+
+element.classList.add('active');
+
+}
+
+function openModal(id){
+document.getElementById(id)
+.classList.add('active');
+}
+
+function closeModal(id){
+document.getElementById(id)
+.classList.remove('active');
+}
+
+function showToast(message){
+
+const toast =
+document.getElementById('toast');
+
+toast.innerText = message;
+
+toast.style.display = 'block';
+
+setTimeout(()=>{
+toast.style.display = 'none';
+},3000);
+
+}
+
+function renderInventory(){
+
+const inventory =
+document.getElementById('inventoryList');
+
+inventory.innerHTML = '';
+
+medicines.forEach(med=>{
+
+let badge = 'success';
+let status = 'Disponible';
+
+if(med.stock <= 5){
+badge = 'danger';
+status = 'Crítico';
+}
+
+if(med.stock == 0){
+badge = 'warning';
+status = 'Agotado';
+}
+
+inventory.innerHTML += `
+
+<div class="item"
+data-category="${med.category}">
+
+<div>
+
+<h3>${med.name}</h3>
+
+<p>
+Stock:
+<span class="stock">
+${med.stock}
+</span>
+</p>
+
+<p>
+Lote:
+<span class="lot">
+${med.lot}
+</span>
+</p>
+
+</div>
+
+<span class="badge ${badge}">
+${status}
+</span>
+
+</div>
+
+`;
+
+});
+
+updateSelects();
+updateKPIs();
+updateAlerts();
+updateReports();
+updateChart();
+
+}
+
+function updateSelects(){
+
+const selects = [
+'stockMedicine',
+'lotMedicine',
+'deleteMedicineSelect'
+];
+
+selects.forEach(id=>{
+
+const select =
+document.getElementById(id);
+
+select.innerHTML = '';
+
+medicines.forEach(med=>{
+
+select.innerHTML += `
+<option>${med.name}</option>
+`;
+
+});
+
+});
+
+}
+
+function updateKPIs(){
+
+document.getElementById('totalMedicines')
+.innerText = medicines.length;
+
+const critical =
+medicines.filter(m=>m.stock <= 5).length;
+
+document.getElementById('criticalStock')
+.innerText = critical;
+
+const empty =
+medicines.filter(m=>m.stock == 0).length;
+
+document.getElementById('emptyStock')
+.innerText = empty;
+
+}
+
+function updateAlerts(){
+
+const alerts =
+document.getElementById('alertsContainer');
+
+alerts.innerHTML = '';
+
+medicines.forEach(med=>{
+
+if(med.stock <= 5){
+
+alerts.innerHTML += `
+
+<div class="card alert-card">
+
+⚠️ ${med.name}
+tiene stock crítico (${med.stock})
+
+</div>
+
+`;
+
+}
+
+if(med.stock == 0){
+
+alerts.innerHTML += `
+
+<div class="card alert-card">
+
+🚨 ${med.name}
+agotado completamente
+
+</div>
+
+`;
+
+}
+
+});
+
+}
+
+function updateReports(){
+
+document.getElementById('reportTotal')
+.innerText = medicines.length;
+
+document.getElementById('reportCritical')
+.innerText =
+medicines.filter(m=>m.stock <= 5).length;
+
+}
+
+function addHistory(action){
+
+const history =
+document.getElementById('historyList');
+
+const li =
+document.createElement('li');
+
+li.innerHTML =
+`✔ ${action} - ${new Date().toLocaleString()}`;
+
+history.prepend(li);
+
+}
+
+function addMedicine(event){
+
+event.preventDefault();
+
+const medicine = {
+
+name:
+document.getElementById('medicineName').value,
+
+category:
+document.getElementById('medicineCategory').value,
+
+stock:
+parseInt(
+document.getElementById('medicineStock').value
+),
+
+lot:
+document.getElementById('medicineLot').value
+
+};
+
+medicines.push(medicine);
+
+renderInventory();
+
+showToast('Medicamento registrado');
+
+addHistory(`Registró ${medicine.name}`);
+
+closeModal('registerModal');
+
+}
+
+function updateStock(event){
+
+event.preventDefault();
+
+const medicine =
+document.getElementById('stockMedicine').value;
+
+const stock =
+parseInt(
+document.getElementById('newStock').value
+);
+
+const med =
+medicines.find(m=>m.name == medicine);
+
+med.stock = stock;
+
+renderInventory();
+
+showToast('Stock actualizado');
+
+addHistory(`Actualizó stock de ${medicine}`);
+
+closeModal('stockModal');
+
+}
+
+function registerLot(event){
+
+event.preventDefault();
+
+const medicine =
+document.getElementById('lotMedicine').value;
+
+const lot =
+document.getElementById('newLot').value;
+
+const med =
+medicines.find(m=>m.name == medicine);
+
+med.lot = lot;
+
+renderInventory();
+
+showToast('Lote actualizado');
+
+addHistory(`Actualizó lote de ${medicine}`);
+
+closeModal('lotModal');
+
+}
+
+function deleteMedicine(event){
+
+event.preventDefault();
+
+const medicine =
+document.getElementById('deleteMedicineSelect').value;
+
+const index =
+medicines.findIndex(m=>m.name == medicine);
+
+medicines.splice(index,1);
+
+renderInventory();
+
+showToast('Producto eliminado');
+
+addHistory(`Eliminó ${medicine}`);
+
+closeModal('deleteModal');
+
+}
+
+function filterCategory(category,element){
+
+document.querySelectorAll('.item')
+.forEach(item=>{
+
+if(category == 'all'){
+item.style.display = 'flex';
+}
+else{
+
+item.style.display =
+item.dataset.category == category
+? 'flex'
+: 'none';
+
+}
+
+});
+
+document.querySelectorAll('.category')
+.forEach(btn=>{
+btn.classList.remove('active-category');
+});
+
+element.classList.add('active-category');
+
+}
+
+document.getElementById('searchMedicine')
+.addEventListener('keyup',()=>{
+
+const value =
+document.getElementById('searchMedicine')
+.value.toLowerCase();
+
+document.querySelectorAll('.item')
+.forEach(item=>{
+
+const title =
+item.querySelector('h3')
+.innerText.toLowerCase();
+
+item.style.display =
+title.includes(value)
+? 'flex'
+: 'none';
+
+});
+
+});
+
+function toggleTheme(){
+document.body.classList.toggle('dark');
+}
+
+const uploadAvatar =
+document.getElementById('uploadAvatar');
+
+uploadAvatar.addEventListener('change',function(e){
+
+const file = e.target.files[0];
+
+if(file){
+
+const reader = new FileReader();
+
+reader.onload = function(event){
+
+document.getElementById('profileAvatar')
+.src = event.target.result;
+
+document.getElementById('headerAvatar')
+.src = event.target.result;
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+});
+
+let chart;
+
+function updateChart(){
+
+const ctx =
+document.getElementById('stockChart');
+
+if(chart){
+chart.destroy();
+}
+
+chart = new Chart(ctx,{
+
+type:'bar',
+
+data:{
+
+labels: medicines.map(m=>m.name),
+
+datasets:[{
+
+label:'Stock',
+
+data: medicines.map(m=>m.stock),
+
+borderWidth:1
+
+}]
+
+},
+
+options:{
+responsive:true,
+maintainAspectRatio:false
+}
+
+});
+
+}
+
+renderInventory();
+
+</script>
+
+</body>
+</html>

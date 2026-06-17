@@ -1,0 +1,4304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Salud MINSA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 390px;
+            height: 844px;
+            background: #000;
+            border: 12px solid #000;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 170px;
+            height: 28px;
+            background: #000;
+            border-radius: 0 0 40px 40px;
+            z-index: 100;
+        }
+
+        .app-screen {
+            flex: 1;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .screen-content {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-bottom: 60px;
+            scroll-behavior: smooth;
+        }
+
+        .screen-content::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .screen-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .screen-content::-webkit-scrollbar-thumb {
+            background: #ddd;
+            border-radius: 2px;
+        }
+
+        /* ============ HEADER ============ */
+        .header {
+            padding: 16px;
+            background: #fff;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #0066cc 0%, #004fa6 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #0066cc;
+        }
+
+        .notification-bell {
+            width: 32px;
+            height: 32px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 20px;
+            height: 20px;
+            background: #ff4444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        /* ============ GREETING ============ */
+        .greeting-section {
+            padding: 20px 16px;
+            background: #fff;
+        }
+
+        .greeting-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 6px;
+        }
+
+        .greeting-subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* ============ SEARCH BAR ============ */
+        .search-bar {
+            padding: 12px 16px;
+            background: #fff;
+            display: flex;
+            gap: 8px;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: #f5f5f5;
+            border-radius: 12px;
+            padding: 0 12px;
+            gap: 8px;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            color: #000;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #999;
+        }
+
+        .filter-btn {
+            width: 40px;
+            height: 40px;
+            background: #0066cc;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .filter-btn:active {
+            background: #0052a3;
+        }
+
+        /* ============ STATS CARDS ============ */
+        .stats-container {
+            padding: 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            background: #fff;
+        }
+
+        .stat-card {
+            background: #f9f9f9;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .stat-card:active {
+            transform: scale(0.95);
+            background: #f0f0f0;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .stat-icon.medicines {
+            background: #e6f0ff;
+            color: #0066cc;
+        }
+
+        .stat-icon.schedule {
+            background: #fff4e6;
+            color: #ff9800;
+        }
+
+        .stat-icon.appointment {
+            background: #e6f5f0;
+            color: #00a896;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .stat-detail {
+            font-size: 11px;
+            color: #999;
+        }
+
+        /* ============ ALERT BANNER ============ */
+        .alert-banner {
+            margin: 16px;
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            border-radius: 16px;
+            padding: 16px;
+            color: white;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .alert-banner:active {
+            transform: scale(0.98);
+        }
+
+        .alert-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .alert-text {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        /* ============ MEDICINES LIST ============ */
+        .medicines-section {
+            padding: 16px;
+            background: #fff;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .see-all-btn {
+            font-size: 13px;
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .medicine-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .medicine-item:active {
+            background: #f0f0f0;
+        }
+
+        .medicine-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .medicine-icon.amoxicilina {
+            background: #e6f3ff;
+            color: #0066cc;
+        }
+
+        .medicine-icon.jarabe {
+            background: #f0e6ff;
+            color: #8b5cf6;
+        }
+
+        .medicine-icon.paracetamol {
+            background: #ffe6e6;
+            color: #ff6b6b;
+        }
+
+        .medicine-info {
+            flex: 1;
+        }
+
+        .medicine-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 4px;
+        }
+
+        .medicine-dosage {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .medicine-time {
+            font-size: 11px;
+            color: #0066cc;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .medicine-status {
+            font-size: 12px;
+            font-weight: 600;
+            color: #00a896;
+            padding: 4px 8px;
+            background: #e6f5f0;
+            border-radius: 6px;
+        }
+
+        /* ============ PROFILE SECTION ============ */
+        .profile-section {
+            padding: 20px 16px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .profile-info h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 4px;
+        }
+
+        .profile-info p {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .profile-item {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .profile-item-label {
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 6px;
+        }
+
+        .profile-item-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .profile-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: none;
+            font-size: 14px;
+            color: #000;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .menu-item:active {
+            background: #f0f0f0;
+        }
+
+        .menu-icon {
+            font-size: 18px;
+        }
+
+        .menu-arrow {
+            font-size: 16px;
+            color: #999;
+        }
+
+        /* ============ APPOINTMENTS SCREEN ============ */
+        .appointments-section {
+            padding: 16px;
+        }
+
+        .appointment-card {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .appointment-card:active {
+            background: #f0f0f0;
+        }
+
+        .appointment-date {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            border-radius: 10px;
+            width: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .appointment-date-day {
+            font-size: 20px;
+        }
+
+        .appointment-date-month {
+            font-size: 10px;
+            opacity: 0.8;
+        }
+
+        .appointment-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .appointment-doctor {
+            font-size: 14px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 4px;
+        }
+
+        .appointment-details {
+            font-size: 12px;
+            color: #999;
+            display: flex;
+            gap: 12px;
+        }
+
+        .appointment-time {
+            color: #0066cc;
+            font-weight: 600;
+        }
+
+        /* ============ LOGIN SCREEN ============ */
+        .login-container {
+            padding: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            overflow-y: auto;
+        }
+
+        .login-container::-webkit-scrollbar { display: none; }
+
+        .login-hero {
+            background: linear-gradient(160deg, #0066cc 0%, #0047a8 100%);
+            padding: 48px 24px 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .login-logo-wrap {
+            width: 76px;
+            height: 76px;
+            background: #fff;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+        }
+
+        .login-logo-wrap svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        .login-hero-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.85);
+            letter-spacing: 0.5px;
+        }
+
+        .login-hero-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1px;
+            margin-top: -2px;
+        }
+
+        .login-body {
+            flex: 1;
+            padding: 28px 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            background: #fff;
+        }
+
+        .login-welcome {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .login-welcome h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 4px;
+        }
+
+        .login-welcome p {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .login-field {
+            display: flex;
+            align-items: center;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 0 14px;
+            gap: 10px;
+            height: 50px;
+            margin-bottom: 14px;
+            background: #fff;
+            transition: border-color 0.2s;
+        }
+
+        .login-field:focus-within {
+            border-color: #0066cc;
+        }
+
+        .login-field-icon {
+            font-size: 18px;
+            flex-shrink: 0;
+            opacity: 0.5;
+        }
+
+        .login-field input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            color: #111;
+            outline: none;
+        }
+
+        .login-field input::placeholder {
+            color: #bbb;
+        }
+
+        .login-field-eye {
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0.5;
+            flex-shrink: 0;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .login-remember-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            margin-top: 2px;
+        }
+
+        .login-remember-row label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .login-remember-row input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #0066cc;
+            cursor: pointer;
+        }
+
+        .login-forgot {
+            font-size: 13px;
+            color: #0066cc;
+            font-weight: 600;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: #0066cc;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 16px;
+            letter-spacing: 0.2px;
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+            background: #0052a3;
+        }
+
+        .login-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .login-divider::before,
+        .login-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e8e8e8;
+        }
+
+        .login-divider span {
+            font-size: 12px;
+            color: #aaa;
+            white-space: nowrap;
+        }
+
+        .login-register-btn {
+            width: 100%;
+            padding: 14px;
+            background: #fff;
+            color: #0066cc;
+            border: 1.5px solid #d0dff0;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .login-register-btn:active {
+            background: #f0f6ff;
+        }
+
+        .login-trust-box {
+            background: #eef5ff;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .login-trust-icon {
+            width: 36px;
+            height: 36px;
+            background: #0066cc;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .login-trust-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0047a8;
+            margin-bottom: 3px;
+        }
+
+        .login-trust-text {
+            font-size: 11px;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .login-features {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 16px;
+        }
+
+        .login-feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .login-feature-icon {
+            font-size: 22px;
+        }
+
+        .login-feature-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #111;
+            text-align: center;
+        }
+
+        .login-feature-sub {
+            font-size: 10px;
+            color: #999;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .login-version {
+            text-align: center;
+            font-size: 11px;
+            color: #ccc;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .form-input {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #000;
+        }
+
+        .form-input::placeholder {
+            color: #999;
+        }
+
+        .form-input:focus {
+            outline: none;
+            background: white;
+        }
+
+        /* ============ NUEVA CITA BTN ============ */
+        .nueva-cita-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 14px;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nueva-cita-btn:active {
+            transform: scale(0.96);
+            background: #0052a3;
+        }
+
+        /* ============ NAVBAR ============ */
+        .navbar {
+            display: none;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: white;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-around;
+            padding-bottom: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            flex: 1;
+            cursor: pointer;
+            color: #999;
+            font-size: 12px;
+            font-weight: 500;
+            transition: color 0.3s;
+            border: none;
+            background: transparent;
+            padding-top: 8px;
+        }
+
+        .nav-item.active {
+            color: #0066cc;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+        }
+
+        /* ============ HIDDEN SCREENS ============ */
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ============ ALERTS SCREEN ============ */
+        .alerts-section {
+            padding: 16px;
+        }
+
+        .alert-item {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-left: 4px solid #ff9800;
+        }
+
+        .alert-item:active {
+            background: #f0f0f0;
+        }
+
+        .alert-item.warning {
+            border-left-color: #ff9800;
+        }
+
+        .alert-item.info {
+            border-left-color: #0066cc;
+        }
+
+        .alert-item.success {
+            border-left-color: #00a896;
+        }
+
+        .alert-item-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .alert-item.warning .alert-item-icon {
+            background: #fff4e6;
+            color: #ff9800;
+        }
+
+        .alert-item.info .alert-item-icon {
+            background: #e6f0ff;
+            color: #0066cc;
+        }
+
+        .alert-item.success .alert-item-icon {
+            background: #e6f5f0;
+            color: #00a896;
+        }
+
+        .alert-item-content {
+            flex: 1;
+        }
+
+        .alert-item-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 4px;
+        }
+
+        .alert-item-message {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .alert-item-time {
+            font-size: 11px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        /* ============ TABS ============ */
+        .tabs-container {
+            display: flex;
+            gap: 8px;
+            padding: 12px 16px;
+            background: #fff;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .tabs-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            background: #f0f0f0;
+            color: #666;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .tab-btn.active {
+            background: #0066cc;
+            color: white;
+        }
+
+        .tab-btn:active {
+            transform: scale(0.95);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ============ DETAILED MEDICINE ITEMS ============ */
+        .medicine-detailed-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            align-items: center;
+            position: relative;
+        }
+
+        .medicine-detailed-item:active {
+            background: #f0f0f0;
+        }
+
+        .medicine-detailed-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .medicine-detailed-icon.amoxicilina {
+            background: #ffe6e6;
+            color: #cc0000;
+        }
+
+        .medicine-detailed-icon.ibuprofeno {
+            background: #fff0e6;
+            color: #cc6600;
+        }
+
+        .medicine-detailed-icon.losartan {
+            background: #e6f0ff;
+            color: #0066cc;
+        }
+
+        .medicine-detailed-icon.paracetamol {
+            background: #f0e6e6;
+            color: #660000;
+        }
+
+        .medicine-detailed-info {
+            flex: 1;
+        }
+
+        .medicine-expiry {
+            font-size: 12px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        .medicine-detailed-status {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .status-expiring {
+            background: #fff4e6;
+            color: #ff9800;
+        }
+
+        .status-active {
+            background: #e6f5f0;
+            color: #00a896;
+        }
+
+        .status-new {
+            background: #e6f0ff;
+            color: #0066cc;
+        }
+
+        .status-expired {
+            background: #ffe6e6;
+            color: #cc0000;
+        }
+
+        .medicine-menu-btn {
+            background: none;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            color: #999;
+            padding: 4px 8px;
+            flex-shrink: 0;
+        }
+
+        /* ============ APPOINTMENTS DETAILED ============ */
+        .appointment-subtitle {
+            padding: 0 16px;
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .appointment-card-detailed {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+
+        .appointment-card-detailed:active {
+            background: #f0f0f0;
+        }
+
+        .appointment-specialty-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .appointment-specialty-icon.cardiology {
+            background: #e6f0ff;
+            color: #0066cc;
+        }
+
+        .appointment-specialty-icon.neurology {
+            background: #e6f5f0;
+            color: #00a896;
+        }
+
+        .appointment-specialty-icon.ophthalmology {
+            background: #f0e6ff;
+            color: #8b5cf6;
+        }
+
+        .appointment-card-detailed-info {
+            flex: 1;
+        }
+
+        .appointment-specialty {
+            font-size: 14px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 2px;
+        }
+
+        .appointment-doctor {
+            font-size: 13px;
+            color: #0066cc;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .appointment-health-center {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .appointment-status-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .appointment-status-badge.confirmed {
+            background: #e6f5f0;
+            color: #00a896;
+        }
+
+        .appointment-status-badge.pending {
+            background: #fff4e6;
+            color: #ff9800;
+        }
+
+        .appointment-status-badge.completed {
+            background: #e6f5f0;
+            color: #00a896;
+        }
+
+        .appointment-status-badge.cancelled {
+            background: #ffe6e6;
+            color: #cc0000;
+        }
+
+        .appointment-details-row {
+            display: flex;
+            gap: 16px;
+            padding: 0 16px 12px;
+            font-size: 12px;
+            color: #0066cc;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .info-banner {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            background: #e6f5f0;
+            border-radius: 12px;
+            margin-top: 16px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .info-banner-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .info-banner-content {
+            flex: 1;
+        }
+
+        .info-banner-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #00a896;
+            margin-bottom: 4px;
+        }
+
+        .info-banner-text {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* ============ ALERTS - REMINDERS ============ */
+        .reminder-card {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .reminder-card:active {
+            background: #f0f0f0;
+            transform: scale(0.98);
+        }
+
+        .reminder-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .reminder-icon.amoxicilina {
+            background: #ffe6e6;
+            color: #cc0000;
+        }
+
+        .reminder-icon.losartan {
+            background: #e6f0ff;
+            color: #0066cc;
+        }
+
+        .reminder-icon.paracetamol {
+            background: #f0e6ff;
+            color: #8b5cf6;
+        }
+
+        .reminder-icon.ibuprofeno {
+            background: #fff0e6;
+            color: #cc6600;
+        }
+
+        .reminder-info {
+            flex: 1;
+        }
+
+        .reminder-action {
+            font-size: 14px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 2px;
+        }
+
+        .reminder-dosage {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .reminder-time {
+            font-size: 11px;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .reminder-countdown {
+            font-size: 11px;
+            font-weight: 700;
+            color: #0066cc;
+            background: #e6f0ff;
+            padding: 4px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .see-all-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            margin-top: 8px;
+            cursor: pointer;
+            color: #0066cc;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+
+        .see-all-link:active {
+            background: #f0f0f0;
+        }
+
+        /* ============ ALERTS - NOTICES ============ */
+        .notice-card {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .notice-card:active {
+            background: #f0f0f0;
+            transform: scale(0.98);
+        }
+
+        .notice-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .notice-icon.warning {
+            background: #fff4e6;
+            color: #ff9800;
+        }
+
+        .notice-icon.appointment {
+            background: #e6f0ff;
+            color: #0066cc;
+        }
+
+        .notice-info {
+            flex: 1;
+        }
+
+        .notice-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 2px;
+        }
+
+        .notice-message {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .notice-date {
+            font-size: 11px;
+            color: #999;
+        }
+
+        /* ============ HEALTH TIP CARD ============ */
+        .health-tip-card {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            background: linear-gradient(135deg, #e6f0ff 0%, #e6f5f0 100%);
+            border-radius: 12px;
+            align-items: center;
+        }
+
+        .health-tip-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .health-tip-content {
+            flex: 1;
+        }
+
+        .health-tip-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0066cc;
+            margin-bottom: 4px;
+        }
+
+        .health-tip-text {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .health-tip-image {
+            font-size: 32px;
+            flex-shrink: 0;
+        }
+
+        /* ============ PROFILE STYLES ============ */
+        .profile-card-main {
+            display: flex;
+            gap: 12px;
+            padding: 16px;
+            background: linear-gradient(135deg, #e6f0ff 0%, #e6f5f0 100%);
+            margin: 16px;
+            border-radius: 16px;
+            align-items: flex-start;
+            position: relative;
+        }
+
+        .profile-avatar-large {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0066cc 0%, #004fa6 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .profile-main-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 6px;
+        }
+
+        .profile-detail-row {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .profile-edit-badge {
+            width: 32px;
+            height: 32px;
+            background: #0066cc;
+            border: 2px solid white;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            transition: transform 0.2s;
+        }
+
+        .profile-edit-badge:active {
+            transform: scale(0.9);
+        }
+
+        .profile-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .profile-menu-item:active {
+            background: #f0f0f0;
+        }
+
+        .profile-menu-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .profile-menu-content {
+            flex: 1;
+        }
+
+        .profile-menu-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 2px;
+        }
+
+        .profile-menu-subtitle {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .profile-menu-arrow {
+            font-size: 16px;
+            color: #999;
+            flex-shrink: 0;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            background: #ffe6e6;
+            color: #cc0000;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .logout-btn:active {
+            background: #ffcccc;
+        }
+
+        /* ============ MODAL STYLES ============ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 390px;
+            background: white;
+            border-radius: 20px 20px 0 0;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.3s ease-out;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid #f0f0f0;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .modal-body::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .modal-body::-webkit-scrollbar-thumb {
+            background: #ddd;
+            border-radius: 2px;
+        }
+
+        .modal-form-group {
+            margin-bottom: 16px;
+        }
+
+        .modal-form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .modal-form-group input,
+        .modal-form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .modal-info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .modal-info-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .modal-info-value {
+            font-size: 13px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .modal-toggle-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .modal-toggle-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .modal-toggle-subtitle {
+            font-size: 11px;
+            color: #999;
+            margin-top: 2px;
+        }
+
+        .toggle-switch {
+            width: 40px;
+            height: 24px;
+            appearance: none;
+            background: #ddd;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.3s;
+        }
+
+        .toggle-switch:checked {
+            background: #00a896;
+        }
+
+        .toggle-switch:before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: left 0.3s;
+        }
+
+        .toggle-switch:checked:before {
+            left: 18px;
+        }
+
+        .modal-menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .modal-menu-item:active {
+            background: #f0f0f0;
+        }
+
+        .modal-action-btn {
+            width: 100%;
+            padding: 12px;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: background 0.2s;
+        }
+
+        .modal-action-btn:active {
+            background: #0052a3;
+        }
+
+        .modal-faq {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .faq-question {
+            font-size: 13px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 6px;
+        }
+
+        .faq-answer {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .contact-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .terms-content {
+            line-height: 1.6;
+        }
+
+        .terms-content h3 {
+            font-size: 13px;
+            font-weight: 700;
+            color: #000;
+            margin-top: 12px;
+            margin-bottom: 6px;
+        }
+
+        .terms-content p {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+
+        /* ============ PROFILE V2 ============ */
+        .prf-edit-header-btn {
+            display: flex; align-items: center; gap: 5px;
+            background: #0066cc; color: white; border: none;
+            border-radius: 20px; padding: 7px 13px; font-size: 12px;
+            font-weight: 700; cursor: pointer; transition: all .2s;
+        }
+        .prf-edit-header-btn:active { transform: scale(.96); background: #0052a3; }
+
+        /* HERO */
+        .prf-hero {
+            background: linear-gradient(135deg,#0066cc 0%,#0047a8 100%);
+            padding: 20px 16px 24px; display: flex; gap: 14px; align-items: center;
+        }
+        .prf-avatar-wrap { position: relative; flex-shrink: 0; }
+        .prf-avatar {
+            width: 68px; height: 68px;
+            background: linear-gradient(135deg,#ff9800,#f57c00);
+            border-radius: 18px; display: flex; align-items: center;
+            justify-content: center; color: white; font-size: 26px;
+            font-weight: 800; border: 3px solid rgba(255,255,255,.3);
+        }
+        .prf-avatar-edit {
+            position: absolute; bottom: -5px; right: -5px;
+            width: 24px; height: 24px; background: #0066cc;
+            border: 2px solid white; border-radius: 7px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all .2s;
+        }
+        .prf-avatar-edit:active { transform: scale(.9); }
+        .prf-hero-info { flex: 1; min-width: 0; }
+        .prf-hero-name { font-size: 17px; font-weight: 800; color: white; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .prf-verified-badge { font-size: 10px; background: rgba(255,255,255,.2); color: white; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+        .prf-hero-details { display: flex; gap: 10px; margin-top: 6px; font-size: 11px; color: rgba(255,255,255,.8); flex-wrap: wrap; }
+        .prf-hero-email { font-size: 11px; color: rgba(255,255,255,.75); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* HEALTH CARDS */
+        .prf-health-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; padding: 14px 16px; background: #f8f9fb; }
+        .prf-health-card { background: white; border-radius: 14px; padding: 12px 8px; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+        .prf-hc-icon { font-size: 20px; margin-bottom: 4px; }
+        .prf-hc-value { font-size: 15px; font-weight: 800; color: #000; margin-bottom: 2px; }
+        .prf-hc-label { font-size: 10px; color: #999; font-weight: 500; }
+        .prf-hc-blood .prf-hc-value { color: #cc0000; }
+        .prf-hc-height .prf-hc-value { color: #0066cc; }
+        .prf-hc-weight .prf-hc-value { color: #00a896; }
+
+        /* SECTION LABELS & GROUPS */
+        .prf-section-label { font-size: 11px; font-weight: 700; color: #999; text-transform: uppercase; letter-spacing: 0.6px; padding: 14px 16px 6px; }
+        .prf-group { background: white; margin: 0 16px; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.05); margin-bottom: 4px; }
+        .prf-row { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px; cursor: pointer; transition: background .15s; }
+        .prf-row:active { background: #f5f5f5; }
+        .prf-row-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+        .prf-row-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+        .prf-row-text { flex: 1; min-width: 0; }
+        .prf-row-title { font-size: 13px; font-weight: 700; color: #000; margin-bottom: 2px; }
+        .prf-row-sub { font-size: 11px; color: #999; }
+        .prf-row-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .prf-row-edit-badge { font-size: 13px; background: #e6f0ff; padding: 3px 7px; border-radius: 8px; }
+        .prf-row-arrow { font-size: 18px; color: #ccc; }
+        .prf-row-divider { height: 1px; background: #f0f0f0; margin: 0 14px; }
+        .prf-sec-session { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+
+        /* MODAL FULL */
+        .prf-modal-full { max-height: 92vh; }
+        .prf-modal-back { font-size: 22px; background: none; border: none; cursor: pointer; color: #0066cc; padding: 0; line-height: 1; }
+        .prf-modal-title { font-size: 15px; font-weight: 700; color: #000; }
+        .prf-modal-edit-btn { background: #e6f0ff; color: #0066cc; border: none; border-radius: 16px; padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .2s; }
+        .prf-modal-edit-btn:active { transform: scale(.95); }
+        .prf-modal-save-btn { background: #0066cc; color: white; border: none; border-radius: 16px; padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all .2s; }
+        .prf-modal-save-btn:active { transform: scale(.95); background: #0052a3; }
+
+        /* AVATAR MODAL */
+        .prf-modal-avatar { width: 80px; height: 80px; background: linear-gradient(135deg,#ff9800,#f57c00); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px; font-weight: 800; margin: 0 auto; }
+
+        /* FIELDS */
+        .prf-field-group { padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+        .prf-field-group:last-of-type { border-bottom: none; }
+        .prf-field-label { font-size: 11px; font-weight: 700; color: #999; text-transform: uppercase; letter-spacing: .4px; margin-bottom: 5px; }
+        .prf-field-display { font-size: 14px; font-weight: 600; color: #111; }
+        .prf-field-display.prf-field-locked { color: #999; display: flex; align-items: center; gap: 6px; }
+        .prf-field-lock-icon { font-size: 12px; }
+        .prf-field-input { width: 100%; padding: 10px 12px; border: 1.5px solid #0066cc; border-radius: 10px; font-size: 14px; color: #111; background: #f8faff; box-sizing: border-box; outline: none; font-family: inherit; }
+        .prf-field-input:focus { border-color: #0047a8; background: white; }
+        .prf-info-note { background: #f0f6ff; border-radius: 10px; padding: 10px 12px; font-size: 12px; color: #555; margin-top: 14px; line-height: 1.5; }
+
+        /* HEALTH SUMMARY */
+        .prf-health-summary { background: linear-gradient(135deg,#e6f0ff,#e6f5f0); border-radius: 14px; padding: 16px; display: flex; align-items: center; justify-content: space-around; margin-bottom: 16px; }
+        .prf-hs-item { text-align: center; }
+        .prf-hs-val { font-size: 22px; font-weight: 800; color: #0066cc; }
+        .prf-hs-lbl { font-size: 11px; color: #666; margin-top: 2px; }
+        .prf-hs-sep { width: 1px; height: 40px; background: rgba(0,102,204,.15); }
+
+        /* NOTIF TOGGLES */
+        .prf-notif-section-label { font-size: 11px; font-weight: 700; color: #999; text-transform: uppercase; letter-spacing: .5px; margin: 14px 0 8px; }
+        .prf-toggle-card { display: flex; align-items: center; gap: 12px; background: #f9f9f9; border-radius: 12px; padding: 12px; margin-bottom: 8px; }
+        .prf-toggle-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+        .prf-toggle-text { flex: 1; }
+        .prf-toggle-title { font-size: 13px; font-weight: 700; color: #000; margin-bottom: 2px; }
+        .prf-toggle-sub { font-size: 11px; color: #999; }
+
+        /* iOS SWITCH */
+        .prf-switch { position: relative; display: inline-block; width: 44px; height: 26px; flex-shrink: 0; }
+        .prf-switch input { opacity: 0; width: 0; height: 0; }
+        .prf-slider { position: absolute; inset: 0; background: #ddd; border-radius: 13px; cursor: pointer; transition: .3s; }
+        .prf-slider:before { content:''; position: absolute; width: 20px; height: 20px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: .3s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+        .prf-switch input:checked + .prf-slider { background: #00a896; }
+        .prf-switch input:checked + .prf-slider:before { transform: translateX(18px); }
+
+        /* SECURITY STATUS */
+        .prf-sec-status { background: #e6f5f0; border-radius: 12px; padding: 14px; display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+        .prf-sec-status-icon { font-size: 28px; flex-shrink: 0; }
+
+        /* FAQ */
+        .prf-faq-item { background: #f9f9f9; border-radius: 12px; margin-bottom: 8px; overflow: hidden; cursor: pointer; }
+        .prf-faq-q { display: flex; justify-content: space-between; align-items: center; padding: 13px 14px; font-size: 13px; font-weight: 700; color: #000; }
+        .prf-faq-arrow { font-size: 18px; color: #ccc; transition: transform .3s; flex-shrink: 0; }
+        .prf-faq-a { font-size: 12px; color: #555; line-height: 1.5; padding: 0 14px 14px; display: none; }
+        .prf-faq-item.open .prf-faq-a { display: block; }
+        .prf-faq-item.open .prf-faq-arrow { transform: rotate(90deg); }
+
+        /* CONTACT */
+        .prf-contact-card { display: flex; align-items: center; gap: 12px; background: #f9f9f9; border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: background .15s; }
+        .prf-contact-card:active { background: #f0f0f0; }
+        .prf-contact-icon { width: 42px; height: 42px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+        .prf-contact-info { flex: 1; }
+        .prf-contact-label { font-size: 11px; color: #999; margin-bottom: 2px; }
+        .prf-contact-value { font-size: 13px; font-weight: 700; color: #000; }
+
+        /* ABOUT */
+        .prf-about-row { display: flex; justify-content: space-between; padding: 12px; background: #f9f9f9; border-radius: 10px; margin-bottom: 8px; font-size: 13px; color: #666; }
+
+        /* SCROLL FIX: todos los screen-content hacen scroll */
+        .screen { display: none; flex-direction: column; height: 100%; overflow: hidden; }
+        .screen.active { display: flex; }
+        .screen-content { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding-bottom: 70px; }
+        .screen-content::-webkit-scrollbar { width: 3px; }
+        .screen-content::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
+
+        /* phone-container y app-screen sin overflow hidden en altura */
+        .app-screen { flex: 1; background: #fff; display: flex; flex-direction: column; overflow: hidden; position: relative; min-height: 0; }
+
+        @media (max-width: 480px) {
+            .phone-container {
+                max-width: 100%;
+                height: auto;
+                aspect-ratio: 390 / 844;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="notch"></div>
+        
+        <div class="app-screen">
+            <!-- LOGIN SCREEN -->
+            <div class="screen login-screen active">
+                <div class="login-container">
+                    <!-- Hero azul -->
+                    <div class="login-hero">
+                        <div class="login-logo-wrap">
+                            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="48" height="48" rx="12" fill="#0066cc"/>
+                                <path d="M24 10C20.5 10 17.5 12 16 15C13 15.5 10 18.5 10 22C10 26 13.5 29 17.5 29H20V38H28V29H30.5C34.5 29 38 26 38 22C38 18.5 35 15.5 32 15C30.5 12 27.5 10 24 10Z" fill="white" opacity="0.9"/>
+                                <circle cx="20" cy="23" r="2.5" fill="#0066cc"/>
+                                <circle cx="28" cy="23" r="2.5" fill="#0066cc"/>
+                                <path d="M20 27C21.5 28.5 26.5 28.5 28 27" stroke="#0066cc" stroke-width="1.5" stroke-linecap="round"/>
+                                <rect x="22" y="14" width="4" height="10" rx="2" fill="#0066cc"/>
+                                <rect x="18" y="18" width="12" height="4" rx="2" fill="#0066cc"/>
+                            </svg>
+                        </div>
+                        <div class="login-hero-label">Centro de Salud</div>
+                        <div class="login-hero-title">MINSA</div>
+                    </div>
+
+                    <!-- Cuerpo blanco -->
+                    <div class="login-body">
+                        <div class="login-welcome">
+                            <h2>Bienvenido</h2>
+                            <p>Accede a tu cuenta para continuar</p>
+                        </div>
+
+                        <div class="login-field">
+                            <span class="login-field-icon">👤</span>
+                            <input type="text" id="loginUser" placeholder="Correo electrónico o DNI" autocomplete="username">
+                        </div>
+
+                        <div class="login-field">
+                            <span class="login-field-icon">🔒</span>
+                            <input type="password" id="loginPass" placeholder="Contraseña" autocomplete="current-password">
+                            <button class="login-field-eye" onclick="togglePassword()" id="eyeBtn">👁️</button>
+                        </div>
+
+                        <div class="login-remember-row">
+                            <label>
+                                <input type="checkbox" id="rememberMe">
+                                Recordarme
+                            </label>
+                            <button class="login-forgot" onclick="showForgotAlert()">¿Olvidaste tu contraseña?</button>
+                        </div>
+
+                        <button class="login-btn" onclick="handleLogin()">Iniciar sesión</button>
+
+                        <div class="login-divider"><span>¿No tienes cuenta?</span></div>
+
+                        <button class="login-register-btn" onclick="showRegisterAlert()">
+                            <span>👥</span>
+                            <span>Registrarse como paciente</span>
+                        </button>
+
+                        <div class="login-trust-box">
+                            <div class="login-trust-icon">🛡️</div>
+                            <div>
+                                <div class="login-trust-title">Tu salud es lo más importante</div>
+                                <div class="login-trust-text">Accede para gestionar tus medicamentos, citas médicas y recibir alertas importantes.</div>
+                            </div>
+                        </div>
+
+                        <div class="login-features">
+                            <div class="login-feature">
+                                <div class="login-feature-icon">🛡️</div>
+                                <div class="login-feature-label">Seguro</div>
+                                <div class="login-feature-sub">Tus datos están protegidos</div>
+                            </div>
+                            <div class="login-feature">
+                                <div class="login-feature-icon">🔒</div>
+                                <div class="login-feature-label">Privado</div>
+                                <div class="login-feature-sub">Información 100% confidencial</div>
+                            </div>
+                            <div class="login-feature">
+                                <div class="login-feature-icon">🔔</div>
+                                <div class="login-feature-label">Alertas</div>
+                                <div class="login-feature-sub">Recibe recordatorios importantes</div>
+                            </div>
+                            <div class="login-feature">
+                                <div class="login-feature-icon">❤️</div>
+                                <div class="login-feature-label">Salud</div>
+                                <div class="login-feature-sub">Cuida tu bienestar cada día</div>
+                            </div>
+                        </div>
+
+                        <div class="login-version">Versión 1.0.0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOME SCREEN -->
+            <div class="screen home-screen">
+                <div class="header">
+                    <div class="header-left">
+                        <div class="logo-icon">⚕️</div>
+                        <div class="logo-text">Centro de Salud MINSA</div>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                        <div class="notification-bell" id="homeBell" onclick="openNotifPanel()" style="cursor:pointer;">
+                            🔔
+                            <div class="notification-badge" id="homeBadge">3</div>
+                        </div>
+                        <div class="notification-bell" onclick="openSettingsPanel()" style="cursor:pointer;background:#f0f0f0;border-radius:8px;">
+                            ⚙️
+                        </div>
+                    </div>
+                </div>
+
+                <div class="screen-content">
+                    <div class="greeting-section">
+                        <div class="greeting-title">¡Buenos días, María!</div>
+                        <div class="greeting-subtitle">Cuidamos tu salud cada día ❤️</div>
+                    </div>
+
+                    <div class="search-bar">
+                        <div class="search-input-wrapper">
+                            <span>🔍</span>
+                            <input type="text" class="search-input" placeholder="Buscar medicamentos, citas...">
+                        </div>
+                        <button class="filter-btn">⚙️</button>
+                    </div>
+
+                    <div class="stats-container">
+                        <div class="stat-card" onclick="navigateTo('medicines')">
+                            <div class="stat-icon medicines">💊</div>
+                            <div class="stat-label">Mis medicamentos</div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-detail">Activos</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon schedule">⏰</div>
+                            <div class="stat-label">Próxima toma</div>
+                            <div class="stat-value">08:00 AM</div>
+                            <div class="stat-detail">Paracetamol</div>
+                        </div>
+                        <div class="stat-card" onclick="navigateTo('appointments')">
+                            <div class="stat-icon appointment">📅</div>
+                            <div class="stat-label">Próxima cita</div>
+                            <div class="stat-value">20</div>
+                            <div class="stat-detail">Mayo 2026</div>
+                        </div>
+                    </div>
+
+                    <div class="alert-banner">
+                        <div class="alert-icon">🔔</div>
+                        <div class="alert-content">
+                            <div class="alert-title">Recordatorio importante</div>
+                            <div class="alert-text">No olvides tomar tu medicamento a las 08:00 AM.</div>
+                        </div>
+                    </div>
+
+                    <div class="medicines-section">
+                        <div class="section-header">
+                            <div class="section-title">Tus medicamentos</div>
+                            <a class="see-all-btn" onclick="navigateTo('medicines')">Ver todo</a>
+                        </div>
+
+                        <!-- Búsqueda funcional en home -->
+                        <div style="display:flex;align-items:center;background:#f5f5f5;border-radius:10px;padding:0 10px;gap:6px;margin-bottom:10px;">
+                            <span>🔍</span>
+                            <input type="text" id="homeMedSearch" oninput="filterHomeMeds(this.value)" placeholder="Buscar medicamentos..." style="flex:1;border:none;background:transparent;font-size:13px;color:#000;outline:none;padding:9px 0;">
+                        </div>
+
+                        <div id="homeMedList">
+                        <div class="medicine-item" data-med="amoxicilina 500mg">
+                            <div class="medicine-icon amoxicilina">💊</div>
+                            <div class="medicine-info">
+                                <div class="medicine-name">Amoxicilina 500mg</div>
+                                <div class="medicine-dosage">Cada 8 horas</div>
+                                <div class="medicine-time">⏰ Próxima toma: 08:00 AM</div>
+                            </div>
+                            <div class="medicine-status">Activo</div>
+                        </div>
+
+                        <div class="medicine-item" data-med="jarabe infantil">
+                            <div class="medicine-icon jarabe">🧴</div>
+                            <div class="medicine-info">
+                                <div class="medicine-name">Jarabe Infantil</div>
+                                <div class="medicine-dosage">Cada 12 horas</div>
+                                <div class="medicine-time">⏰ Próxima toma: 02:00 PM</div>
+                            </div>
+                            <div class="medicine-status">Activo</div>
+                        </div>
+
+                        <div class="medicine-item" data-med="paracetamol 500mg">
+                            <div class="medicine-icon paracetamol">🩺</div>
+                            <div class="medicine-info">
+                                <div class="medicine-name">Paracetamol 500mg</div>
+                                <div class="medicine-dosage">Cada 6 horas</div>
+                                <div class="medicine-time">⏰ Próxima toma: 08:00 PM</div>
+                            </div>
+                            <div class="medicine-status">Activo</div>
+                        </div>
+
+                        <div class="medicine-item" data-med="losartán losartan 50mg">
+                            <div class="medicine-icon" style="background:#e6f5f0;color:#00a896;">🎯</div>
+                            <div class="medicine-info">
+                                <div class="medicine-name">Losartán 50mg</div>
+                                <div class="medicine-dosage">1 tableta diaria</div>
+                                <div class="medicine-time">⏰ Próxima toma: 07:00 AM</div>
+                            </div>
+                            <div class="medicine-status">Activo</div>
+                        </div>
+
+                        <div class="medicine-item" data-med="ibuprofeno 400mg">
+                            <div class="medicine-icon" style="background:#fff0e6;color:#cc6600;">🩹</div>
+                            <div class="medicine-info">
+                                <div class="medicine-name">Ibuprofeno 400mg</div>
+                                <div class="medicine-dosage">Después de cada comida</div>
+                                <div class="medicine-time">⏰ Próxima toma: 01:00 PM</div>
+                            </div>
+                            <div class="medicine-status" style="background:#fff4e6;color:#ff9800;">Por vencer</div>
+                        </div>
+
+                        <div class="medicine-item" data-med="metformina metformin 850mg diabetes">
+                            <div class="medicine-icon" style="background:#f0e6ff;color:#8b5cf6;">💉</div>
+                            <div class="medicine-info">
+                                <div class="medicine-name">Metformina 850mg</div>
+                                <div class="medicine-dosage">Con el desayuno y cena</div>
+                                <div class="medicine-time">⏰ Próxima toma: 07:30 AM</div>
+                            </div>
+                            <div class="medicine-status">Activo</div>
+                        </div>
+
+                        <div class="medicine-item" data-med="atorvastatina 20mg colesterol">
+                            <div class="medicine-icon" style="background:#e6f0ff;color:#0066cc;">❤️</div>
+                            <div class="medicine-info">
+                                <div class="medicine-name">Atorvastatina 20mg</div>
+                                <div class="medicine-dosage">1 tableta en la noche</div>
+                                <div class="medicine-time">⏰ Próxima toma: 10:00 PM</div>
+                            </div>
+                            <div class="medicine-status">Activo</div>
+                        </div>
+
+                        <div class="medicine-item" data-med="omeprazol 20mg gastritis">
+                            <div class="medicine-icon" style="background:#ffe6e6;color:#cc0000;">🫙</div>
+                            <div class="medicine-info">
+                                <div class="medicine-name">Omeprazol 20mg</div>
+                                <div class="medicine-dosage">En ayunas, 30 min antes</div>
+                                <div class="medicine-time">⏰ Próxima toma: 07:00 AM</div>
+                            </div>
+                            <div class="medicine-status">Activo</div>
+                        </div>
+
+                        <div id="homeMedEmpty" style="display:none;text-align:center;padding:20px;color:#999;font-size:13px;">
+                            🔍 No se encontraron medicamentos
+                        </div>
+                        </div>
+                    </div>
+
+                    <div class="alert-banner" style="margin-top: 20px; margin-bottom: 40px;">
+                        <div class="alert-icon">👩‍⚕️</div>
+                        <div class="alert-content">
+                            <div class="alert-title">Tu salud es lo más importante</div>
+                            <div class="alert-text">Sigue tu tratamiento y asiste a tus citas médicas.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MEDICINES SCREEN -->
+            <div class="screen medicines-screen">
+                <div class="header">
+                    <div class="header-left">
+                        <div style="font-size: 24px; cursor: pointer;" onclick="navigateTo('home')">←</div>
+                        <div class="logo-text">Mis medicamentos</div>
+                    </div>
+                </div>
+
+                <div class="search-bar">
+                    <div class="search-input-wrapper">
+                        <span>🔍</span>
+                        <input type="text" id="medScreenSearch" oninput="filterMedScreen(this.value)" class="search-input" placeholder="Buscar medicamentos">
+                    </div>
+                    <button class="filter-btn">⚙️</button>
+                </div>
+
+                <div class="tabs-container">
+                    <button class="tab-btn active" onclick="switchMedicineTab('todos')">Todos</button>
+                    <button class="tab-btn" onclick="switchMedicineTab('activos')">Activos</button>
+                    <button class="tab-btn" onclick="switchMedicineTab('porvencer')">Por vencer</button>
+                    <button class="tab-btn" onclick="switchMedicineTab('vencidos')">Vencidos</button>
+                </div>
+
+                <div class="screen-content">
+                    <div id="tab-todos" class="tab-content active">
+                        <div class="medicines-section" id="medListTodos">
+                            <div class="medicine-detailed-item" data-med="amoxicilina 500mg antibiótico">
+                                <div class="medicine-detailed-icon amoxicilina">💊</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Amoxicilina 500mg</div>
+                                    <div class="medicine-dosage">1 cápsula cada 8 horas</div>
+                                    <div class="medicine-expiry">📅 Vence: 12 Mayo 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-expiring">Por vencer</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div class="medicine-detailed-item" data-med="ibuprofeno 400mg antiinflamatorio">
+                                <div class="medicine-detailed-icon ibuprofeno">🩹</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Ibuprofeno 400mg</div>
+                                    <div class="medicine-dosage">Después de cada comida</div>
+                                    <div class="medicine-expiry">📅 Vence: 24 Junio 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-active">Activo</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div class="medicine-detailed-item" data-med="losartán losartan 50mg hipertensión">
+                                <div class="medicine-detailed-icon losartan">🎯</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Losartán 50mg</div>
+                                    <div class="medicine-dosage">1 tableta diaria</div>
+                                    <div class="medicine-expiry">📅 Vence: 10 Agosto 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-new">Nuevo</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div class="medicine-detailed-item" data-med="paracetamol 500mg analgésico">
+                                <div class="medicine-detailed-icon paracetamol">⛔</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Paracetamol 500mg</div>
+                                    <div class="medicine-dosage">Suspender uso inmediato</div>
+                                    <div class="medicine-expiry">📅 Venció: 01 Abril 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-expired">Vencido</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div class="medicine-detailed-item" data-med="metformina metformin 850mg diabetes">
+                                <div class="medicine-detailed-icon" style="background:#f0e6ff;color:#8b5cf6;">💉</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Metformina 850mg</div>
+                                    <div class="medicine-dosage">Con desayuno y cena</div>
+                                    <div class="medicine-expiry">📅 Vence: 15 Septiembre 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-active">Activo</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div class="medicine-detailed-item" data-med="atorvastatina 20mg colesterol cardio">
+                                <div class="medicine-detailed-icon" style="background:#e6f0ff;color:#0066cc;">❤️</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Atorvastatina 20mg</div>
+                                    <div class="medicine-dosage">1 tableta en la noche</div>
+                                    <div class="medicine-expiry">📅 Vence: 30 Octubre 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-active">Activo</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div class="medicine-detailed-item" data-med="omeprazol 20mg gastritis estómago">
+                                <div class="medicine-detailed-icon" style="background:#ffe6e6;color:#cc0000;">🫙</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Omeprazol 20mg</div>
+                                    <div class="medicine-dosage">En ayunas, 30 min antes</div>
+                                    <div class="medicine-expiry">📅 Vence: 05 Julio 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-active">Activo</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div class="medicine-detailed-item" data-med="clonazepam 0.5mg ansiedad">
+                                <div class="medicine-detailed-icon" style="background:#e6f5f0;color:#00a896;">🧘</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Clonazepam 0.5mg</div>
+                                    <div class="medicine-dosage">1 tableta antes de dormir</div>
+                                    <div class="medicine-expiry">📅 Vence: 20 Junio 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-active">Activo</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div class="medicine-detailed-item" data-med="vitamina d3 1000 suplemento">
+                                <div class="medicine-detailed-icon" style="background:#fff9e6;color:#cc9900;">☀️</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Vitamina D3 1000 UI</div>
+                                    <div class="medicine-dosage">1 cápsula con el almuerzo</div>
+                                    <div class="medicine-expiry">📅 Vence: 01 Diciembre 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-new">Nuevo</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div class="medicine-detailed-item" data-med="acido fólico folico embarazo">
+                                <div class="medicine-detailed-icon" style="background:#ffe6f5;color:#cc0066;">🌸</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Ácido Fólico 400mcg</div>
+                                    <div class="medicine-dosage">1 tableta diaria</div>
+                                    <div class="medicine-expiry">📅 Vence: 18 Noviembre 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-active">Activo</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div class="medicine-detailed-item" data-med="aspirina 100mg corazón cardio">
+                                <div class="medicine-detailed-icon" style="background:#e6e6ff;color:#5555cc;">🔴</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Aspirina 100mg</div>
+                                    <div class="medicine-dosage">1 tableta después del desayuno</div>
+                                    <div class="medicine-expiry">📅 Venció: 10 Marzo 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-expired">Vencido</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div class="medicine-detailed-item" data-med="salbutamol inhalador asma">
+                                <div class="medicine-detailed-icon" style="background:#e6fff0;color:#007744;">💨</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Salbutamol Inhalador</div>
+                                    <div class="medicine-dosage">2 puffs al sentir ahogo</div>
+                                    <div class="medicine-expiry">📅 Vence: 14 Agosto 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-active">Activo</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div id="medSearchEmpty" style="display:none;text-align:center;padding:24px;color:#999;font-size:13px;">
+                                🔍 No se encontraron medicamentos
+                            </div>
+
+                            <div class="alert-banner" style="margin-top: 20px; margin-bottom: 40px;">
+                                <div class="alert-icon">⚕️</div>
+                                <div class="alert-content">
+                                    <div class="alert-title">Toma tus medicamentos a tiempo</div>
+                                    <div class="alert-text">Sigue las indicaciones de tu médico y no suspendas tu tratamiento.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-activos" class="tab-content">
+                        <div class="medicines-section">
+                            <div class="medicine-detailed-item">
+                                <div class="medicine-detailed-icon amoxicilina">💊</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Amoxicilina 500mg</div>
+                                    <div class="medicine-dosage">1 cápsula cada 8 horas</div>
+                                    <div class="medicine-expiry">📅 Vence: 12 Mayo 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-expiring">3 días</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div class="medicine-detailed-item">
+                                <div class="medicine-detailed-icon ibuprofeno">🩹</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Ibuprofeno 400mg</div>
+                                    <div class="medicine-dosage">Después de cada comida</div>
+                                    <div class="medicine-expiry">📅 Vence: 24 Junio 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-active">Activo</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div class="medicine-detailed-item">
+                                <div class="medicine-detailed-icon losartan">🎯</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Losartán 50mg</div>
+                                    <div class="medicine-dosage">1 tableta diaria</div>
+                                    <div class="medicine-expiry">📅 Vence: 10 Agosto 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-new">Nuevo</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div style="height: 40px;"></div>
+                        </div>
+                    </div>
+
+                    <div id="tab-porvencer" class="tab-content">
+                        <div class="medicines-section">
+                            <div class="medicine-detailed-item">
+                                <div class="medicine-detailed-icon amoxicilina">💊</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Amoxicilina 500mg</div>
+                                    <div class="medicine-dosage">1 cápsula cada 8 horas</div>
+                                    <div class="medicine-expiry">📅 Vence: 12 Mayo 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-expiring">3 días</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div style="height: 40px;"></div>
+                        </div>
+                    </div>
+
+                    <div id="tab-vencidos" class="tab-content">
+                        <div class="medicines-section">
+                            <div class="medicine-detailed-item">
+                                <div class="medicine-detailed-icon paracetamol">⛔</div>
+                                <div class="medicine-detailed-info">
+                                    <div class="medicine-name">Paracetamol 500mg</div>
+                                    <div class="medicine-dosage">Suspender uso inmediato</div>
+                                    <div class="medicine-expiry">📅 Vencio: 01 Abril 2026</div>
+                                </div>
+                                <div class="medicine-detailed-status status-expired">Vencido</div>
+                                <button class="medicine-menu-btn">⋮</button>
+                            </div>
+
+                            <div style="height: 40px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- APPOINTMENTS SCREEN -->
+            <div class="screen appointments-screen">
+                <div class="header">
+                    <div class="header-left">
+                        <div style="font-size: 24px; cursor: pointer;" onclick="navigateTo('home')">←</div>
+                        <div class="logo-text">Mis citas</div>
+                    </div>
+                    <button class="nueva-cita-btn" onclick="openNewAppointmentModal()">
+                        <span>＋</span> Nueva cita
+                    </button>
+                </div>
+
+                <div class="appointment-subtitle">Gestiona tus citas médicas</div>
+
+                <div class="tabs-container">
+                    <button class="tab-btn active" onclick="switchAppointmentTab('proximas')">📅 Próximas</button>
+                    <button class="tab-btn" onclick="switchAppointmentTab('historial')">⏱️ Historial</button>
+                    <button class="tab-btn" onclick="switchAppointmentTab('canceladas')">⊗ Canceladas</button>
+                </div>
+
+                <div class="screen-content">
+                    <div id="tab-proximas" class="tab-content active">
+                        <div class="appointments-section">
+                            <div class="section-title">Próximas citas</div>
+
+                            <div class="appointment-card-detailed">
+                                <div class="appointment-specialty-icon cardiology">❤️</div>
+                                <div class="appointment-card-detailed-info">
+                                    <div class="appointment-specialty">Cardiología</div>
+                                    <div class="appointment-doctor">Dr. Juan Pérez</div>
+                                    <div class="appointment-health-center">Centro de Salud San Borja</div>
+                                </div>
+                                <div class="appointment-status-badge confirmed">Confirmada</div>
+                            </div>
+
+                            <div class="appointment-details-row">
+                                <span>📅 20 Mayo 2026</span>
+                                <span>⏰ 09:00 AM</span>
+                            </div>
+
+                            <div class="appointment-card-detailed">
+                                <div class="appointment-specialty-icon neurology">🫁</div>
+                                <div class="appointment-card-detailed-info">
+                                    <div class="appointment-specialty">Neumología</div>
+                                    <div class="appointment-doctor">Dra. María López</div>
+                                    <div class="appointment-health-center">Centro de Salud San Borja</div>
+                                </div>
+                                <div class="appointment-status-badge confirmed">Confirmada</div>
+                            </div>
+
+                            <div class="appointment-details-row">
+                                <span>📅 28 Mayo 2026</span>
+                                <span>⏰ 10:30 AM</span>
+                            </div>
+
+                            <div class="appointment-card-detailed">
+                                <div class="appointment-specialty-icon ophthalmology">👁️</div>
+                                <div class="appointment-card-detailed-info">
+                                    <div class="appointment-specialty">Oftalmología</div>
+                                    <div class="appointment-doctor">Dr. Luis Ramírez</div>
+                                    <div class="appointment-health-center">Centro de Salud San Borja</div>
+                                </div>
+                                <div class="appointment-status-badge pending">Pendiente</div>
+                            </div>
+
+                            <div class="appointment-details-row">
+                                <span>📅 05 Junio 2026</span>
+                                <span>⏰ 11:00 AM</span>
+                            </div>
+
+                            <div class="info-banner">
+                                <div class="info-banner-icon">✅</div>
+                                <div class="info-banner-content">
+                                    <div class="info-banner-title">Asiste 10 minutos antes</div>
+                                    <div class="info-banner-text">Recuerda llevar tu DNI y carnet de asegurado para la atención.</div>
+                                </div>
+                            </div>
+
+                            <div style="height: 40px;"></div>
+                        </div>
+                    </div>
+
+                    <div id="tab-historial" class="tab-content">
+                        <div class="appointments-section">
+                            <div class="section-title">Historial de citas</div>
+
+                            <div class="appointment-card-detailed">
+                                <div class="appointment-specialty-icon cardiology">❤️</div>
+                                <div class="appointment-card-detailed-info">
+                                    <div class="appointment-specialty">Cardiología</div>
+                                    <div class="appointment-doctor">Dr. Carlos Rodríguez</div>
+                                    <div class="appointment-health-center">Centro de Salud San Borja</div>
+                                </div>
+                                <div class="appointment-status-badge completed">Realizada</div>
+                            </div>
+
+                            <div class="appointment-details-row">
+                                <span>📅 15 Abril 2026</span>
+                                <span>⏰ 02:00 PM</span>
+                            </div>
+
+                            <div class="appointment-card-detailed">
+                                <div class="appointment-specialty-icon neurology">🫁</div>
+                                <div class="appointment-card-detailed-info">
+                                    <div class="appointment-specialty">Neumología</div>
+                                    <div class="appointment-doctor">Dra. Patricia Flores</div>
+                                    <div class="appointment-health-center">Centro de Salud San Borja</div>
+                                </div>
+                                <div class="appointment-status-badge completed">Realizada</div>
+                            </div>
+
+                            <div class="appointment-details-row">
+                                <span>📅 10 Marzo 2026</span>
+                                <span>⏰ 10:15 AM</span>
+                            </div>
+
+                            <div style="height: 40px;"></div>
+                        </div>
+                    </div>
+
+                    <div id="tab-canceladas" class="tab-content">
+                        <div class="appointments-section">
+                            <div class="section-title">Citas canceladas</div>
+
+                            <div class="appointment-card-detailed">
+                                <div class="appointment-specialty-icon cardiology">❤️</div>
+                                <div class="appointment-card-detailed-info">
+                                    <div class="appointment-specialty">Cardiología</div>
+                                    <div class="appointment-doctor">Dr. Alejandro Díaz</div>
+                                    <div class="appointment-health-center">Centro de Salud San Borja</div>
+                                </div>
+                                <div class="appointment-status-badge cancelled">Cancelada</div>
+                            </div>
+
+                            <div class="appointment-details-row">
+                                <span>📅 02 Febrero 2026</span>
+                                <span>⏰ 03:30 PM</span>
+                            </div>
+
+                            <div style="height: 40px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ALERTS SCREEN -->
+            <div class="screen alerts-screen">
+                <div class="header">
+                    <div class="header-left">
+                        <div style="font-size: 24px; cursor: pointer;" onclick="navigateTo('home')">←</div>
+                        <div class="logo-text">Mis alertas</div>
+                    </div>
+                    <div class="notification-bell" id="alertsBell" onclick="openNotifPanel()" style="cursor:pointer;">
+                        🔔
+                    </div>
+                </div>
+
+                <div class="appointment-subtitle">Recordatorios y notificaciones importantes</div>
+
+                <div class="screen-content">
+                    <!-- PRÓXIMOS RECORDATORIOS -->
+                    <div class="alerts-section">
+                        <div class="section-title">Próximos recordatorios</div>
+
+                        <div class="reminder-card reminder-amoxicilina" onclick="showReminderDetail('amoxicilina')">
+                            <div class="reminder-icon amoxicilina">💊</div>
+                            <div class="reminder-info">
+                                <div class="reminder-action">Tomar Amoxicilina 500mg</div>
+                                <div class="reminder-dosage">1 cápsula</div>
+                                <div class="reminder-time">⏰ 08:00 a. m.</div>
+                            </div>
+                            <div class="reminder-countdown">En 30 min</div>
+                            <div style="font-size: 16px; color: #999;">›</div>
+                        </div>
+
+                        <div class="reminder-card reminder-losartan" onclick="showReminderDetail('losartan')">
+                            <div class="reminder-icon losartan">🎯</div>
+                            <div class="reminder-info">
+                                <div class="reminder-action">Tomar Losartán 50mg</div>
+                                <div class="reminder-dosage">1 tableta</div>
+                                <div class="reminder-time">⏰ 01:00 p. m.</div>
+                            </div>
+                            <div class="reminder-countdown">En 5 h</div>
+                            <div style="font-size: 16px; color: #999;">›</div>
+                        </div>
+
+                        <div class="reminder-card reminder-paracetamol" onclick="showReminderDetail('paracetamol')">
+                            <div class="reminder-icon paracetamol">💜</div>
+                            <div class="reminder-info">
+                                <div class="reminder-action">Tomar Paracetamol 500mg</div>
+                                <div class="reminder-dosage">1 tableta</div>
+                                <div class="reminder-time">⏰ 08:00 p. m.</div>
+                            </div>
+                            <div class="reminder-countdown">En 12 h</div>
+                            <div style="font-size: 16px; color: #999;">›</div>
+                        </div>
+
+                        <div class="see-all-link" onclick="showAllReminders()">
+                            <span>📋 Ver todos los recordatorios</span>
+                            <span>›</span>
+                        </div>
+                    </div>
+
+                    <!-- AVISOS IMPORTANTES -->
+                    <div class="alerts-section">
+                        <div class="section-title">Avisos importantes</div>
+
+                        <div class="notice-card notice-expiring" onclick="showNoticeDetail('expiring')">
+                            <div class="notice-icon warning">⚠️</div>
+                            <div class="notice-info">
+                                <div class="notice-title">Medicamento por vencer</div>
+                                <div class="notice-message">Ibuprofeno 400mg vencerá en 5 días.</div>
+                                <div class="notice-date">📅 Vence: 18/05/2026</div>
+                            </div>
+                            <div style="font-size: 16px; color: #999;">›</div>
+                        </div>
+
+                        <div class="notice-card notice-appointment" onclick="showNoticeDetail('appointment')">
+                            <div class="notice-icon appointment">📅</div>
+                            <div class="notice-info">
+                                <div class="notice-title">Cita médica mañana</div>
+                                <div class="notice-message">Tienes una cita de Cardiología mañana</div>
+                                <div class="notice-date">20 de mayo a las 09:00 a. m.</div>
+                            </div>
+                            <div style="font-size: 16px; color: #999;">›</div>
+                        </div>
+                    </div>
+
+                    <!-- CONSEJO DE SALUD -->
+                    <div class="alerts-section">
+                        <div class="section-title">Consejo de salud</div>
+                        
+                        <div class="health-tip-card">
+                            <div class="health-tip-icon">🩺</div>
+                            <div class="health-tip-content">
+                                <div class="health-tip-title">No olvides tomar tus medicamentos a tiempo</div>
+                                <div class="health-tip-text">Mantener tu tratamiento es clave para tu recuperación.</div>
+                            </div>
+                            <div class="health-tip-image">👨‍⚕️</div>
+                        </div>
+                    </div>
+
+                    <!-- MODAL PARA DETALLES DE RECORDATORIO -->
+                    <div id="reminderModal" class="modal-overlay" onclick="closeReminderModal(event)">
+                        <div class="modal-content" onclick="event.stopPropagation()">
+                            <div class="modal-header">
+                                <span style="font-size: 24px;" onclick="closeReminderModal()">←</span>
+                                <span style="font-weight: 600;">Detalle del recordatorio</span>
+                                <span style="width: 24px;"></span>
+                            </div>
+                            <div id="reminderModalContent" class="modal-body">
+                                <!-- Contenido dinámico -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODAL PARA DETALLES DE AVISO -->
+                    <div id="noticeModal" class="modal-overlay" onclick="closeNoticeModal(event)">
+                        <div class="modal-content" onclick="event.stopPropagation()">
+                            <div class="modal-header">
+                                <span style="font-size: 24px;" onclick="closeNoticeModal()">←</span>
+                                <span style="font-weight: 600;">Aviso importante</span>
+                                <span style="width: 24px;"></span>
+                            </div>
+                            <div id="noticeModalContent" class="modal-body">
+                                <!-- Contenido dinámico -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODAL PARA TODOS LOS RECORDATORIOS -->
+                    <div id="allRemindersModal" class="modal-overlay" onclick="closeAllRemindersModal(event)">
+                        <div class="modal-content" onclick="event.stopPropagation()">
+                            <div class="modal-header">
+                                <span style="font-size: 24px;" onclick="closeAllRemindersModal()">←</span>
+                                <span style="font-weight: 600;">Todos los recordatorios</span>
+                                <span style="width: 24px;"></span>
+                            </div>
+                            <div class="modal-body">
+                                <div class="reminder-card reminder-amoxicilina" onclick="showReminderDetail('amoxicilina')">
+                                    <div class="reminder-icon amoxicilina">💊</div>
+                                    <div class="reminder-info">
+                                        <div class="reminder-action">Tomar Amoxicilina 500mg</div>
+                                        <div class="reminder-dosage">1 cápsula</div>
+                                        <div class="reminder-time">⏰ 08:00 a. m.</div>
+                                    </div>
+                                    <div class="reminder-countdown">En 30 min</div>
+                                </div>
+
+                                <div class="reminder-card reminder-losartan" onclick="showReminderDetail('losartan')">
+                                    <div class="reminder-icon losartan">🎯</div>
+                                    <div class="reminder-info">
+                                        <div class="reminder-action">Tomar Losartán 50mg</div>
+                                        <div class="reminder-dosage">1 tableta</div>
+                                        <div class="reminder-time">⏰ 01:00 p. m.</div>
+                                    </div>
+                                    <div class="reminder-countdown">En 5 h</div>
+                                </div>
+
+                                <div class="reminder-card reminder-paracetamol" onclick="showReminderDetail('paracetamol')">
+                                    <div class="reminder-icon paracetamol">💜</div>
+                                    <div class="reminder-info">
+                                        <div class="reminder-action">Tomar Paracetamol 500mg</div>
+                                        <div class="reminder-dosage">1 tableta</div>
+                                        <div class="reminder-time">⏰ 08:00 p. m.</div>
+                                    </div>
+                                    <div class="reminder-countdown">En 12 h</div>
+                                </div>
+
+                                <div class="reminder-card reminder-ibuprofeno" onclick="showReminderDetail('ibuprofeno')">
+                                    <div class="reminder-icon ibuprofeno">🩹</div>
+                                    <div class="reminder-info">
+                                        <div class="reminder-action">Tomar Ibuprofeno 400mg</div>
+                                        <div class="reminder-dosage">1 tableta</div>
+                                        <div class="reminder-time">⏰ 02:00 p. m.</div>
+                                    </div>
+                                    <div class="reminder-countdown">En 6 h</div>
+                                </div>
+
+                                <div style="height: 40px;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="height: 40px;"></div>
+                </div>
+            </div>
+
+            <!-- PROFILE SCREEN -->
+            <div class="screen profile-screen">
+                <!-- Header fijo -->
+                <div class="header">
+                    <div class="header-left">
+                        <div class="logo-text">Mi perfil</div>
+                    </div>
+                    <button class="prf-edit-header-btn" onclick="openModal('personalData')">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        Editar
+                    </button>
+                </div>
+
+                <!-- Todo el contenido en scroll -->
+                <div class="screen-content">
+
+                    <!-- HERO DE PERFIL -->
+                    <div class="prf-hero">
+                        <div class="prf-avatar-wrap">
+                            <div class="prf-avatar" id="profileAvatar">ML</div>
+                            <button class="prf-avatar-edit" onclick="openModal('personalData')" title="Editar foto">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                            </button>
+                        </div>
+                        <div class="prf-hero-info">
+                            <div class="prf-hero-name" id="profileName">María López García</div>
+                            <div class="prf-hero-verified">
+                                <span class="prf-verified-badge">✓ Verificado</span>
+                            </div>
+                            <div class="prf-hero-details">
+                                <span>🆔 12345678</span>
+                                <span>📞 987 654 321</span>
+                            </div>
+                            <div class="prf-hero-email" id="profileEmail">📧 maria.lopez@email.com</div>
+                        </div>
+                    </div>
+
+                    <!-- TARJETAS DE RESUMEN SALUD -->
+                    <div class="prf-health-cards">
+                        <div class="prf-health-card prf-hc-blood">
+                            <div class="prf-hc-icon">🩸</div>
+                            <div class="prf-hc-value" id="profileBlood">O+</div>
+                            <div class="prf-hc-label">Tipo de sangre</div>
+                        </div>
+                        <div class="prf-health-card prf-hc-height">
+                            <div class="prf-hc-icon">📏</div>
+                            <div class="prf-hc-value" id="profileHeight">165 cm</div>
+                            <div class="prf-hc-label">Altura</div>
+                        </div>
+                        <div class="prf-health-card prf-hc-weight">
+                            <div class="prf-hc-icon">⚖️</div>
+                            <div class="prf-hc-value" id="profileWeight">62 kg</div>
+                            <div class="prf-hc-label">Peso</div>
+                        </div>
+                    </div>
+
+                    <!-- SECCIÓN: INFORMACIÓN PERSONAL -->
+                    <div class="prf-section-label">Información personal</div>
+                    <div class="prf-group">
+                        <div class="prf-row" onclick="openModal('personalData')">
+                            <div class="prf-row-left">
+                                <div class="prf-row-icon" style="background:#e6f0ff;color:#0066cc;">👤</div>
+                                <div class="prf-row-text">
+                                    <div class="prf-row-title">Datos personales</div>
+                                    <div class="prf-row-sub">Nombre, DNI, correo, teléfono</div>
+                                </div>
+                            </div>
+                            <div class="prf-row-right">
+                                <span class="prf-row-edit-badge">✏️</span>
+                                <span class="prf-row-arrow">›</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECCIÓN: INFORMACIÓN DE SALUD -->
+                    <div class="prf-section-label">Información de salud</div>
+                    <div class="prf-group">
+                        <div class="prf-row" onclick="openModal('healthInfo')">
+                            <div class="prf-row-left">
+                                <div class="prf-row-icon" style="background:#ffe6e6;color:#cc0000;">❤️</div>
+                                <div class="prf-row-text">
+                                    <div class="prf-row-title">Información médica básica</div>
+                                    <div class="prf-row-sub">Sangre, alergias, condiciones</div>
+                                </div>
+                            </div>
+                            <div class="prf-row-right">
+                                <span class="prf-row-edit-badge">✏️</span>
+                                <span class="prf-row-arrow">›</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECCIÓN: CONFIGURACIÓN -->
+                    <div class="prf-section-label">Configuración</div>
+                    <div class="prf-group">
+                        <div class="prf-row" onclick="openModal('notifications')">
+                            <div class="prf-row-left">
+                                <div class="prf-row-icon" style="background:#fff4e6;color:#ff9800;">🔔</div>
+                                <div class="prf-row-text">
+                                    <div class="prf-row-title">Notificaciones</div>
+                                    <div class="prf-row-sub">Alertas y recordatorios</div>
+                                </div>
+                            </div>
+                            <div class="prf-row-right">
+                                <span class="prf-row-arrow">›</span>
+                            </div>
+                        </div>
+                        <div class="prf-row-divider"></div>
+                        <div class="prf-row" onclick="openModal('security')">
+                            <div class="prf-row-left">
+                                <div class="prf-row-icon" style="background:#e6f5f0;color:#00a896;">🔒</div>
+                                <div class="prf-row-text">
+                                    <div class="prf-row-title">Seguridad</div>
+                                    <div class="prf-row-sub">Contraseña y acceso</div>
+                                </div>
+                            </div>
+                            <div class="prf-row-right">
+                                <span class="prf-row-arrow">›</span>
+                            </div>
+                        </div>
+                        <div class="prf-row-divider"></div>
+                        <div class="prf-row" onclick="openModal('preferences')">
+                            <div class="prf-row-left">
+                                <div class="prf-row-icon" style="background:#f0e6ff;color:#8b5cf6;">📱</div>
+                                <div class="prf-row-text">
+                                    <div class="prf-row-title">Preferencias</div>
+                                    <div class="prf-row-sub">Idioma, modo oscuro</div>
+                                </div>
+                            </div>
+                            <div class="prf-row-right">
+                                <span class="prf-row-arrow">›</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SECCIÓN: AYUDA -->
+                    <div class="prf-section-label">Ayuda y soporte</div>
+                    <div class="prf-group">
+                        <div class="prf-row" onclick="openModal('helpCenter')">
+                            <div class="prf-row-left">
+                                <div class="prf-row-icon" style="background:#e6f0ff;color:#0066cc;">❓</div>
+                                <div class="prf-row-text">
+                                    <div class="prf-row-title">Centro de ayuda</div>
+                                    <div class="prf-row-sub">Preguntas frecuentes</div>
+                                </div>
+                            </div>
+                            <div class="prf-row-right"><span class="prf-row-arrow">›</span></div>
+                        </div>
+                        <div class="prf-row-divider"></div>
+                        <div class="prf-row" onclick="openModal('contact')">
+                            <div class="prf-row-left">
+                                <div class="prf-row-icon" style="background:#e6f5f0;color:#00a896;">📞</div>
+                                <div class="prf-row-text">
+                                    <div class="prf-row-title">Contacto</div>
+                                    <div class="prf-row-sub">Comunícate con nosotros</div>
+                                </div>
+                            </div>
+                            <div class="prf-row-right"><span class="prf-row-arrow">›</span></div>
+                        </div>
+                        <div class="prf-row-divider"></div>
+                        <div class="prf-row" onclick="openModal('terms')">
+                            <div class="prf-row-left">
+                                <div class="prf-row-icon" style="background:#f9f9f9;color:#666;">📋</div>
+                                <div class="prf-row-text">
+                                    <div class="prf-row-title">Términos y condiciones</div>
+                                    <div class="prf-row-sub">Políticas y privacidad</div>
+                                </div>
+                            </div>
+                            <div class="prf-row-right"><span class="prf-row-arrow">›</span></div>
+                        </div>
+                        <div class="prf-row-divider"></div>
+                        <div class="prf-row" onclick="openModal('about')">
+                            <div class="prf-row-left">
+                                <div class="prf-row-icon" style="background:#e6f0ff;color:#0066cc;">ℹ️</div>
+                                <div class="prf-row-text">
+                                    <div class="prf-row-title">Acerca de la app</div>
+                                    <div class="prf-row-sub">Versión 1.0.0</div>
+                                </div>
+                            </div>
+                            <div class="prf-row-right"><span class="prf-row-arrow">›</span></div>
+                        </div>
+                    </div>
+
+                    <!-- CERRAR SESIÓN -->
+                    <div style="padding: 0 16px 16px;">
+                        <button class="logout-btn" onclick="logout()">
+                            <span>🚪</span> Cerrar sesión
+                        </button>
+                    </div>
+
+                    <div style="height: 80px;"></div>
+                </div><!-- /screen-content -->
+            </div><!-- /profile-screen -->
+
+            <!-- ===== MODALS DE PERFIL ===== -->
+
+            <!-- MODAL: DATOS PERSONALES (editable) -->
+            <div id="personalDataModal" class="modal-overlay" onclick="closeModal('personalData', event)">
+                <div class="modal-content prf-modal-full" onclick="event.stopPropagation()">
+                    <div class="modal-header">
+                        <button class="prf-modal-back" onclick="closeModal('personalData')">←</button>
+                        <span class="prf-modal-title">Datos personales</span>
+                        <button class="prf-modal-save-btn" id="pdSaveBtn" onclick="savePersonalData()" style="display:none;">Guardar</button>
+                        <button class="prf-modal-edit-btn" id="pdEditBtn" onclick="enablePersonalEdit()">✏️ Editar</button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- Avatar grande -->
+                        <div style="text-align:center;margin-bottom:20px;">
+                            <div class="prf-modal-avatar" id="pdAvatar">ML</div>
+                            <div style="font-size:12px;color:#0066cc;margin-top:8px;cursor:pointer;" id="pdChangePhoto" onclick="showPhotoHint()" style="display:none;">Cambiar foto de perfil</div>
+                        </div>
+
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">Nombre completo</div>
+                            <div class="prf-field-display" id="pd-nombre-display">María López García</div>
+                            <input class="prf-field-input" id="pd-nombre" type="text" value="María López García" style="display:none;" placeholder="Nombre completo">
+                        </div>
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">DNI</div>
+                            <div class="prf-field-display prf-field-locked" id="pd-dni-display">12345678 <span class="prf-field-lock-icon">🔐</span></div>
+                            <input class="prf-field-input" id="pd-dni" type="text" value="12345678" style="display:none;" disabled placeholder="DNI">
+                        </div>
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">Correo electrónico</div>
+                            <div class="prf-field-display" id="pd-email-display">maria.lopez@email.com</div>
+                            <input class="prf-field-input" id="pd-email" type="email" value="maria.lopez@email.com" style="display:none;" placeholder="Correo electrónico">
+                        </div>
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">Teléfono</div>
+                            <div class="prf-field-display" id="pd-tel-display">987 654 321</div>
+                            <input class="prf-field-input" id="pd-tel" type="tel" value="987 654 321" style="display:none;" placeholder="Teléfono">
+                        </div>
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">Fecha de nacimiento</div>
+                            <div class="prf-field-display" id="pd-fnac-display">15/06/1995</div>
+                            <input class="prf-field-input" id="pd-fnac" type="date" value="1995-06-15" style="display:none;">
+                        </div>
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">Género</div>
+                            <div class="prf-field-display" id="pd-genero-display">Femenino</div>
+                            <select class="prf-field-input" id="pd-genero" style="display:none;">
+                                <option value="Femenino" selected>Femenino</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Prefiero no indicar">Prefiero no indicar</option>
+                            </select>
+                        </div>
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">Dirección</div>
+                            <div class="prf-field-display" id="pd-dir-display">Av. Los Jardines 123, Lima</div>
+                            <input class="prf-field-input" id="pd-dir" type="text" value="Av. Los Jardines 123, Lima" style="display:none;" placeholder="Dirección">
+                        </div>
+
+                        <div class="prf-info-note" id="pdNote">
+                            ℹ️ Toca <strong>✏️ Editar</strong> para modificar tus datos. El DNI no puede ser cambiado.
+                        </div>
+                        <div style="height:16px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL: INFORMACIÓN DE SALUD (editable) -->
+            <div id="healthInfoModal" class="modal-overlay" onclick="closeModal('healthInfo', event)">
+                <div class="modal-content prf-modal-full" onclick="event.stopPropagation()">
+                    <div class="modal-header">
+                        <button class="prf-modal-back" onclick="closeModal('healthInfo')">←</button>
+                        <span class="prf-modal-title">Información médica</span>
+                        <button class="prf-modal-save-btn" id="hiSaveBtn" onclick="saveHealthInfo()" style="display:none;">Guardar</button>
+                        <button class="prf-modal-edit-btn" id="hiEditBtn" onclick="enableHealthEdit()">✏️ Editar</button>
+                    </div>
+                    <div class="modal-body">
+
+                        <!-- Badge resumen -->
+                        <div class="prf-health-summary">
+                            <div class="prf-hs-item">
+                                <div class="prf-hs-val" id="hi-blood-badge">O+</div>
+                                <div class="prf-hs-lbl">Sangre</div>
+                            </div>
+                            <div class="prf-hs-sep"></div>
+                            <div class="prf-hs-item">
+                                <div class="prf-hs-val" id="hi-height-badge">165</div>
+                                <div class="prf-hs-lbl">cm</div>
+                            </div>
+                            <div class="prf-hs-sep"></div>
+                            <div class="prf-hs-item">
+                                <div class="prf-hs-val" id="hi-weight-badge">62</div>
+                                <div class="prf-hs-lbl">kg</div>
+                            </div>
+                        </div>
+
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">Grupo sanguíneo</div>
+                            <div class="prf-field-display" id="hi-blood-display">O+</div>
+                            <select class="prf-field-input" id="hi-blood" style="display:none;">
+                                <option>A+</option><option>A-</option>
+                                <option>B+</option><option>B-</option>
+                                <option selected>O+</option><option>O-</option>
+                                <option>AB+</option><option>AB-</option>
+                            </select>
+                        </div>
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">Altura (cm)</div>
+                            <div class="prf-field-display" id="hi-height-display">165 cm</div>
+                            <input class="prf-field-input" id="hi-height" type="number" value="165" style="display:none;" min="100" max="220" placeholder="cm">
+                        </div>
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">Peso (kg)</div>
+                            <div class="prf-field-display" id="hi-weight-display">62 kg</div>
+                            <input class="prf-field-input" id="hi-weight" type="number" value="62" style="display:none;" min="20" max="300" placeholder="kg">
+                        </div>
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">Alergias conocidas</div>
+                            <div class="prf-field-display" id="hi-alergias-display">Penicilina, Ibuprofeno</div>
+                            <input class="prf-field-input" id="hi-alergias" type="text" value="Penicilina, Ibuprofeno" style="display:none;" placeholder="Ej: Penicilina, Polen">
+                        </div>
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">Enfermedades crónicas</div>
+                            <div class="prf-field-display" id="hi-cronicas-display">Hipertensión leve</div>
+                            <input class="prf-field-input" id="hi-cronicas" type="text" value="Hipertensión leve" style="display:none;" placeholder="Ej: Diabetes, Asma">
+                        </div>
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">Cirugías previas</div>
+                            <div class="prf-field-display" id="hi-cirugias-display">Ninguna</div>
+                            <input class="prf-field-input" id="hi-cirugias" type="text" value="Ninguna" style="display:none;" placeholder="Ej: Apendicectomía 2018">
+                        </div>
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">Contacto de emergencia</div>
+                            <div class="prf-field-display" id="hi-emergencia-display">Carlos López — 956 123 789</div>
+                            <input class="prf-field-input" id="hi-emergencia" type="text" value="Carlos López — 956 123 789" style="display:none;" placeholder="Nombre y teléfono">
+                        </div>
+
+                        <div class="prf-info-note" id="hiNote">
+                            ℹ️ Esta información es usada por el personal médico en caso de emergencia.
+                        </div>
+                        <div style="height:16px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL: NOTIFICACIONES -->
+            <div id="notificationsModal" class="modal-overlay" onclick="closeModal('notifications', event)">
+                <div class="modal-content prf-modal-full" onclick="event.stopPropagation()">
+                    <div class="modal-header">
+                        <button class="prf-modal-back" onclick="closeModal('notifications')">←</button>
+                        <span class="prf-modal-title">Notificaciones</span>
+                        <span style="width:60px;"></span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="prf-notif-section-label">Medicamentos</div>
+                        <div class="prf-toggle-card">
+                            <div class="prf-toggle-icon" style="background:#e6f0ff;">💊</div>
+                            <div class="prf-toggle-text">
+                                <div class="prf-toggle-title">Recordatorio de toma</div>
+                                <div class="prf-toggle-sub">Alertas cuando es hora de tomar tu medicina</div>
+                            </div>
+                            <label class="prf-switch"><input type="checkbox" checked><span class="prf-slider"></span></label>
+                        </div>
+                        <div class="prf-toggle-card">
+                            <div class="prf-toggle-icon" style="background:#fff4e6;">⚠️</div>
+                            <div class="prf-toggle-text">
+                                <div class="prf-toggle-title">Medicamentos por vencer</div>
+                                <div class="prf-toggle-sub">Aviso antes de que expire tu medicamento</div>
+                            </div>
+                            <label class="prf-switch"><input type="checkbox" checked><span class="prf-slider"></span></label>
+                        </div>
+
+                        <div class="prf-notif-section-label">Citas médicas</div>
+                        <div class="prf-toggle-card">
+                            <div class="prf-toggle-icon" style="background:#e6f5f0;">📅</div>
+                            <div class="prf-toggle-text">
+                                <div class="prf-toggle-title">Recordatorio de citas</div>
+                                <div class="prf-toggle-sub">Notificación 24h antes de tu cita</div>
+                            </div>
+                            <label class="prf-switch"><input type="checkbox" checked><span class="prf-slider"></span></label>
+                        </div>
+                        <div class="prf-toggle-card">
+                            <div class="prf-toggle-icon" style="background:#e6f0ff;">📋</div>
+                            <div class="prf-toggle-text">
+                                <div class="prf-toggle-title">Confirmación de citas</div>
+                                <div class="prf-toggle-sub">Notificación cuando se confirme tu cita</div>
+                            </div>
+                            <label class="prf-switch"><input type="checkbox" checked><span class="prf-slider"></span></label>
+                        </div>
+
+                        <div class="prf-notif-section-label">General</div>
+                        <div class="prf-toggle-card">
+                            <div class="prf-toggle-icon" style="background:#f0e6ff;">📢</div>
+                            <div class="prf-toggle-text">
+                                <div class="prf-toggle-title">Noticias y actualizaciones</div>
+                                <div class="prf-toggle-sub">Información del sistema MINSA</div>
+                            </div>
+                            <label class="prf-switch"><input type="checkbox"><span class="prf-slider"></span></label>
+                        </div>
+                        <div class="prf-toggle-card">
+                            <div class="prf-toggle-icon" style="background:#e6f5f0;">🩺</div>
+                            <div class="prf-toggle-text">
+                                <div class="prf-toggle-title">Consejos de salud</div>
+                                <div class="prf-toggle-sub">Tips y recomendaciones médicas</div>
+                            </div>
+                            <label class="prf-switch"><input type="checkbox" checked><span class="prf-slider"></span></label>
+                        </div>
+
+                        <button class="modal-action-btn" onclick="saveNotifications()">Guardar preferencias</button>
+                        <div style="height:16px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL: SEGURIDAD -->
+            <div id="securityModal" class="modal-overlay" onclick="closeModal('security', event)">
+                <div class="modal-content prf-modal-full" onclick="event.stopPropagation()">
+                    <div class="modal-header">
+                        <button class="prf-modal-back" onclick="closeModal('security')">←</button>
+                        <span class="prf-modal-title">Seguridad</span>
+                        <span style="width:60px;"></span>
+                    </div>
+                    <div class="modal-body">
+
+                        <div class="prf-sec-status">
+                            <div class="prf-sec-status-icon">🛡️</div>
+                            <div>
+                                <div style="font-size:13px;font-weight:700;color:#00a896;">Cuenta protegida</div>
+                                <div style="font-size:11px;color:#666;">Última sesión: Hoy, 08:30 AM</div>
+                            </div>
+                        </div>
+
+                        <div class="prf-notif-section-label">Contraseña</div>
+                        <div class="prf-group">
+                            <div class="prf-row" onclick="openChangePassword()">
+                                <div class="prf-row-left">
+                                    <div class="prf-row-icon" style="background:#e6f0ff;color:#0066cc;">🔑</div>
+                                    <div class="prf-row-text">
+                                        <div class="prf-row-title">Cambiar contraseña</div>
+                                        <div class="prf-row-sub">Última modificación: hace 3 meses</div>
+                                    </div>
+                                </div>
+                                <div class="prf-row-right"><span class="prf-row-arrow">›</span></div>
+                            </div>
+                        </div>
+
+                        <div class="prf-notif-section-label">Autenticación</div>
+                        <div class="prf-toggle-card">
+                            <div class="prf-toggle-icon" style="background:#e6f5f0;">📲</div>
+                            <div class="prf-toggle-text">
+                                <div class="prf-toggle-title">Autenticación en dos pasos</div>
+                                <div class="prf-toggle-sub">Protección extra con SMS o app</div>
+                            </div>
+                            <label class="prf-switch"><input type="checkbox"><span class="prf-slider"></span></label>
+                        </div>
+                        <div class="prf-toggle-card">
+                            <div class="prf-toggle-icon" style="background:#fff4e6;">👆</div>
+                            <div class="prf-toggle-text">
+                                <div class="prf-toggle-title">Acceso biométrico</div>
+                                <div class="prf-toggle-sub">Huella dactilar o Face ID</div>
+                            </div>
+                            <label class="prf-switch"><input type="checkbox" checked><span class="prf-slider"></span></label>
+                        </div>
+
+                        <div class="prf-notif-section-label">Sesiones activas</div>
+                        <div class="prf-group">
+                            <div class="prf-sec-session">
+                                <div class="prf-row-icon" style="background:#e6f0ff;color:#0066cc;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">📱</div>
+                                <div style="flex:1;">
+                                    <div style="font-size:13px;font-weight:700;color:#000;">iPhone 14 Pro</div>
+                                    <div style="font-size:11px;color:#999;">Lima, Perú · Ahora mismo</div>
+                                </div>
+                                <span style="font-size:10px;background:#e6f5f0;color:#00a896;padding:3px 8px;border-radius:10px;font-weight:700;">Actual</span>
+                            </div>
+                            <div class="prf-row-divider"></div>
+                            <div class="prf-sec-session">
+                                <div class="prf-row-icon" style="background:#f0f0f0;color:#666;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">💻</div>
+                                <div style="flex:1;">
+                                    <div style="font-size:13px;font-weight:700;color:#000;">Chrome · Windows</div>
+                                    <div style="font-size:11px;color:#999;">Lima, Perú · Hace 2 días</div>
+                                </div>
+                                <button style="font-size:11px;background:#ffe6e6;color:#cc0000;border:none;padding:4px 8px;border-radius:8px;cursor:pointer;font-weight:700;" onclick="showToast('Sesión cerrada','#cc0000')">Cerrar</button>
+                            </div>
+                        </div>
+
+                        <div style="height:16px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL: PREFERENCIAS -->
+            <div id="preferencesModal" class="modal-overlay" onclick="closeModal('preferences', event)">
+                <div class="modal-content prf-modal-full" onclick="event.stopPropagation()">
+                    <div class="modal-header">
+                        <button class="prf-modal-back" onclick="closeModal('preferences')">←</button>
+                        <span class="prf-modal-title">Preferencias</span>
+                        <span style="width:60px;"></span>
+                    </div>
+                    <div class="modal-body">
+
+                        <div class="prf-notif-section-label">Idioma</div>
+                        <div class="prf-group">
+                            <div class="prf-field-group" style="margin-bottom:0;padding:12px;">
+                                <div class="prf-field-label" style="margin-bottom:6px;">Idioma de la aplicación</div>
+                                <select class="prf-field-input" style="display:block;width:100%;">
+                                    <option selected>🇵🇪 Español (Perú)</option>
+                                    <option>🇺🇸 English</option>
+                                    <option>🇧🇷 Português</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="prf-notif-section-label">Apariencia</div>
+                        <div class="prf-toggle-card">
+                            <div class="prf-toggle-icon" style="background:#222;color:#fff;font-size:16px;">🌙</div>
+                            <div class="prf-toggle-text">
+                                <div class="prf-toggle-title">Modo oscuro</div>
+                                <div class="prf-toggle-sub">Cambia el tema de la aplicación</div>
+                            </div>
+                            <label class="prf-switch"><input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode(this)"><span class="prf-slider"></span></label>
+                        </div>
+                        <div class="prf-toggle-card">
+                            <div class="prf-toggle-icon" style="background:#e6f0ff;">🔤</div>
+                            <div class="prf-toggle-text">
+                                <div class="prf-toggle-title">Fuente grande</div>
+                                <div class="prf-toggle-sub">Aumenta el tamaño del texto</div>
+                            </div>
+                            <label class="prf-switch"><input type="checkbox"><span class="prf-slider"></span></label>
+                        </div>
+
+                        <div class="prf-notif-section-label">Accesibilidad</div>
+                        <div class="prf-toggle-card">
+                            <div class="prf-toggle-icon" style="background:#fff4e6;">📳</div>
+                            <div class="prf-toggle-text">
+                                <div class="prf-toggle-title">Vibración al interactuar</div>
+                                <div class="prf-toggle-sub">Retroalimentación háptica</div>
+                            </div>
+                            <label class="prf-switch"><input type="checkbox" checked><span class="prf-slider"></span></label>
+                        </div>
+                        <div class="prf-toggle-card">
+                            <div class="prf-toggle-icon" style="background:#e6f5f0;">🔊</div>
+                            <div class="prf-toggle-text">
+                                <div class="prf-toggle-title">Sonidos de alerta</div>
+                                <div class="prf-toggle-sub">Sonido al recibir notificaciones</div>
+                            </div>
+                            <label class="prf-switch"><input type="checkbox" checked><span class="prf-slider"></span></label>
+                        </div>
+
+                        <button class="modal-action-btn" onclick="showToast('Preferencias guardadas','#00a896');closeModal('preferences')">Guardar cambios</button>
+                        <div style="height:16px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL: CENTRO DE AYUDA -->
+            <div id="helpCenterModal" class="modal-overlay" onclick="closeModal('helpCenter', event)">
+                <div class="modal-content prf-modal-full" onclick="event.stopPropagation()">
+                    <div class="modal-header">
+                        <button class="prf-modal-back" onclick="closeModal('helpCenter')">←</button>
+                        <span class="prf-modal-title">Centro de ayuda</span>
+                        <span style="width:60px;"></span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="prf-faq-item" onclick="toggleFaq(this)">
+                            <div class="prf-faq-q"><span>¿Cómo agendo una cita médica?</span><span class="prf-faq-arrow">›</span></div>
+                            <div class="prf-faq-a">Ve a la sección "Mis citas" y toca el botón "＋ Nueva cita". Selecciona especialidad, doctor, centro, fecha y hora. Confirma para agendar.</div>
+                        </div>
+                        <div class="prf-faq-item" onclick="toggleFaq(this)">
+                            <div class="prf-faq-q"><span>¿Cómo cancelo una cita?</span><span class="prf-faq-arrow">›</span></div>
+                            <div class="prf-faq-a">En la sección "Mis citas", toca la cita que deseas cancelar. Selecciona la opción "Cancelar cita" y confirma la acción.</div>
+                        </div>
+                        <div class="prf-faq-item" onclick="toggleFaq(this)">
+                            <div class="prf-faq-q"><span>¿Puedo cambiar mis datos personales?</span><span class="prf-faq-arrow">›</span></div>
+                            <div class="prf-faq-a">Sí. Ve a "Mi perfil" → "Datos personales" → toca ✏️ Editar. Puedes actualizar correo, teléfono y dirección. El DNI no puede modificarse.</div>
+                        </div>
+                        <div class="prf-faq-item" onclick="toggleFaq(this)">
+                            <div class="prf-faq-q"><span>¿Cómo activo los recordatorios?</span><span class="prf-faq-arrow">›</span></div>
+                            <div class="prf-faq-a">Ve a "Mi perfil" → "Notificaciones". Activa los recordatorios de medicamentos y citas con los interruptores.</div>
+                        </div>
+                        <div class="prf-faq-item" onclick="toggleFaq(this)">
+                            <div class="prf-faq-q"><span>¿Es segura mi información médica?</span><span class="prf-faq-arrow">›</span></div>
+                            <div class="prf-faq-a">Sí. Toda tu información está encriptada y protegida bajo los estándares del Ministerio de Salud del Perú.</div>
+                        </div>
+                        <div style="height:16px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL: CONTACTO -->
+            <div id="contactModal" class="modal-overlay" onclick="closeModal('contact', event)">
+                <div class="modal-content prf-modal-full" onclick="event.stopPropagation()">
+                    <div class="modal-header">
+                        <button class="prf-modal-back" onclick="closeModal('contact')">←</button>
+                        <span class="prf-modal-title">Contacto</span>
+                        <span style="width:60px;"></span>
+                    </div>
+                    <div class="modal-body">
+                        <div style="text-align:center;margin-bottom:20px;">
+                            <div style="font-size:48px;">⚕️</div>
+                            <div style="font-size:14px;font-weight:700;color:#000;margin-top:8px;">Centro de Salud MINSA</div>
+                            <div style="font-size:12px;color:#999;">Estamos aquí para ayudarte</div>
+                        </div>
+                        <div class="prf-contact-card" onclick="showToast('Llamando...','#0066cc')">
+                            <div class="prf-contact-icon" style="background:#e6f0ff;color:#0066cc;">📞</div>
+                            <div class="prf-contact-info">
+                                <div class="prf-contact-label">Línea de atención</div>
+                                <div class="prf-contact-value">(01) 1234-5678</div>
+                            </div>
+                            <span style="color:#0066cc;font-size:20px;">›</span>
+                        </div>
+                        <div class="prf-contact-card" onclick="showToast('Abriendo correo...','#0066cc')">
+                            <div class="prf-contact-icon" style="background:#fff4e6;color:#ff9800;">📧</div>
+                            <div class="prf-contact-info">
+                                <div class="prf-contact-label">Correo de soporte</div>
+                                <div class="prf-contact-value">soporte@minsa.gob.pe</div>
+                            </div>
+                            <span style="color:#0066cc;font-size:20px;">›</span>
+                        </div>
+                        <div class="prf-contact-card" onclick="showToast('Abriendo web...','#0066cc')">
+                            <div class="prf-contact-icon" style="background:#e6f5f0;color:#00a896;">🌐</div>
+                            <div class="prf-contact-info">
+                                <div class="prf-contact-label">Sitio web oficial</div>
+                                <div class="prf-contact-value">www.minsa.gob.pe</div>
+                            </div>
+                            <span style="color:#0066cc;font-size:20px;">›</span>
+                        </div>
+                        <div class="prf-info-note">
+                            ⏰ Horario de atención: Lunes a Viernes de 8:00 AM a 5:00 PM
+                        </div>
+                        <div style="height:16px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL: TÉRMINOS -->
+            <div id="termsModal" class="modal-overlay" onclick="closeModal('terms', event)">
+                <div class="modal-content prf-modal-full" onclick="event.stopPropagation()">
+                    <div class="modal-header">
+                        <button class="prf-modal-back" onclick="closeModal('terms')">←</button>
+                        <span class="prf-modal-title">Términos y condiciones</span>
+                        <span style="width:60px;"></span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="terms-content">
+                            <h3>1. Términos de uso</h3>
+                            <p>Al acceder y usar esta aplicación, aceptas cumplir con estos términos. Esta app es un servicio del Ministerio de Salud del Perú (MINSA) para facilitar la gestión de tu salud.</p>
+                            <h3>2. Privacidad de datos</h3>
+                            <p>Tu información personal y médica está protegida bajo la Ley N° 29733 de Protección de Datos Personales. MINSA no comparte tu información con terceros sin tu consentimiento.</p>
+                            <h3>3. Uso responsable</h3>
+                            <p>Esta aplicación es un complemento a tu atención médica. No sustituye la consulta presencial con un profesional de la salud.</p>
+                            <h3>4. Responsabilidad médica</h3>
+                            <p>La información mostrada proviene de tu historial clínico registrado por personal autorizado. Ante cualquier duda médica, consulta a tu médico tratante.</p>
+                            <h3>5. Actualizaciones</h3>
+                            <p>MINSA se reserva el derecho de actualizar estos términos. Las modificaciones serán notificadas oportunamente.</p>
+                        </div>
+                        <div style="height:16px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL: ACERCA DE -->
+            <div id="aboutModal" class="modal-overlay" onclick="closeModal('about', event)">
+                <div class="modal-content prf-modal-full" onclick="event.stopPropagation()">
+                    <div class="modal-header">
+                        <button class="prf-modal-back" onclick="closeModal('about')">←</button>
+                        <span class="prf-modal-title">Acerca de</span>
+                        <span style="width:60px;"></span>
+                    </div>
+                    <div class="modal-body">
+                        <div style="text-align:center;padding:24px 0 20px;">
+                            <div style="width:72px;height:72px;background:linear-gradient(135deg,#0066cc,#004fa6);border-radius:18px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:36px;">⚕️</div>
+                            <div style="font-size:18px;font-weight:800;color:#000;margin-bottom:4px;">Centro de Salud MINSA</div>
+                            <div style="font-size:13px;color:#999;margin-bottom:16px;">Versión 1.0.0 (Build 2026.05)</div>
+                            <div style="display:inline-block;background:#e6f5f0;color:#00a896;font-size:11px;font-weight:700;padding:4px 12px;border-radius:10px;">✓ App oficial</div>
+                        </div>
+                        <div class="prf-about-row"><span>🏛️ Desarrollado por</span><span style="font-weight:600;">MINSA Perú</span></div>
+                        <div class="prf-about-row"><span>📅 Última actualización</span><span style="font-weight:600;">Mayo 2026</span></div>
+                        <div class="prf-about-row"><span>🌐 Plataforma</span><span style="font-weight:600;">Web / iOS / Android</span></div>
+                        <div class="prf-about-row"><span>📋 Licencia</span><span style="font-weight:600;">Uso público</span></div>
+                        <div style="text-align:center;margin-top:20px;font-size:11px;color:#ccc;">© 2026 Ministerio de Salud del Perú<br>Todos los derechos reservados</div>
+                        <div style="height:16px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL: CAMBIAR CONTRASEÑA -->
+            <div id="changePasswordModal" class="modal-overlay" onclick="this.classList.remove('active')">
+                <div class="modal-content prf-modal-full" onclick="event.stopPropagation()">
+                    <div class="modal-header">
+                        <button class="prf-modal-back" onclick="document.getElementById('changePasswordModal').classList.remove('active')">←</button>
+                        <span class="prf-modal-title">Cambiar contraseña</span>
+                        <span style="width:60px;"></span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">Contraseña actual</div>
+                            <input class="prf-field-input" style="display:block;" type="password" placeholder="••••••••">
+                        </div>
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">Nueva contraseña</div>
+                            <input class="prf-field-input" style="display:block;" type="password" placeholder="Mínimo 8 caracteres" id="newPassInput">
+                        </div>
+                        <div class="prf-field-group">
+                            <div class="prf-field-label">Confirmar nueva contraseña</div>
+                            <input class="prf-field-input" style="display:block;" type="password" placeholder="Repite la contraseña" id="confirmPassInput">
+                        </div>
+                        <div class="prf-info-note">🔒 Usa al menos 8 caracteres, una mayúscula y un número.</div>
+                        <button class="modal-action-btn" onclick="saveNewPassword()">Actualizar contraseña</button>
+                        <div style="height:16px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODAL NUEVA CITA -->
+            <div id="newAppointmentModal" class="modal-overlay" onclick="closeNewAppointmentModal(event)">
+                <div class="modal-content" onclick="event.stopPropagation()">
+                    <div class="modal-header">
+                        <span style="font-size: 24px;" onclick="closeNewAppointmentModal()">←</span>
+                        <span style="font-weight: 600;">Agendar cita</span>
+                        <span style="width: 24px;"></span>
+                    </div>
+                    <div class="modal-body">
+                        <div class="modal-form-group">
+                            <label>Especialidad</label>
+                            <select>
+                                <option>-- Selecciona especialidad --</option>
+                                <option>Cardiología</option>
+                                <option>Neumología</option>
+                                <option>Oftalmología</option>
+                                <option>Dermatología</option>
+                                <option>Neurología</option>
+                                <option>Pediatría</option>
+                                <option>Medicina General</option>
+                            </select>
+                        </div>
+
+                        <div class="modal-form-group">
+                            <label>Doctor(a)</label>
+                            <select>
+                                <option>-- Selecciona doctor --</option>
+                                <option>Dr. Juan Pérez</option>
+                                <option>Dra. María López</option>
+                                <option>Dr. Luis Ramírez</option>
+                                <option>Dra. Patricia Flores</option>
+                                <option>Dr. Carlos Rodríguez</option>
+                            </select>
+                        </div>
+
+                        <div class="modal-form-group">
+                            <label>Centro de salud</label>
+                            <select>
+                                <option>-- Selecciona centro --</option>
+                                <option>Centro de Salud San Borja</option>
+                                <option>Centro de Salud Miraflores</option>
+                                <option>Centro de Salud Surco</option>
+                                <option>Centro de Salud La Molina</option>
+                            </select>
+                        </div>
+
+                        <div class="modal-form-group">
+                            <label>Fecha</label>
+                            <input type="date">
+                        </div>
+
+                        <div class="modal-form-group">
+                            <label>Hora</label>
+                            <input type="time">
+                        </div>
+
+                        <div class="modal-form-group">
+                            <label>Motivo de la consulta</label>
+                            <textarea placeholder="Describe brevemente el motivo..." style="width: 100%; padding: 10px; border: 1px solid #e0e0e0; border-radius: 8px; font-size: 14px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; resize: vertical; min-height: 80px;"></textarea>
+                        </div>
+
+                        <button class="modal-action-btn" onclick="confirmNewAppointment()">Agendar cita</button>
+                        <button class="modal-action-btn" style="background: #f0f0f0; color: #000; margin-top: 8px;" onclick="closeNewAppointmentModal()">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NAVBAR -->
+            <div class="navbar">
+                <button class="nav-item active" onclick="navigateTo('home')">
+                    <div class="nav-icon">🏠</div>
+                    <div class="nav-label">Inicio</div>
+                </button>
+                <button class="nav-item" onclick="navigateTo('medicines')">
+                    <div class="nav-icon">💊</div>
+                    <div class="nav-label">Medicamentos</div>
+                </button>
+                <button class="nav-item" onclick="navigateTo('appointments')">
+                    <div class="nav-icon">📅</div>
+                    <div class="nav-label">Citas</div>
+                </button>
+                <button class="nav-item" onclick="navigateTo('alerts')">
+                    <div class="nav-icon">🔔</div>
+                    <div class="nav-label">Alertas</div>
+                </button>
+                <button class="nav-item" onclick="navigateTo('profile')">
+                    <div class="nav-icon">👤</div>
+                    <div class="nav-label">Perfil</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ NAVIGATION ============
+        function navigateTo(screenName) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+
+            // Show target screen
+            document.querySelector(`.${screenName}-screen`).classList.add('active');
+
+            // Update navbar
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.nav-item')?.classList.add('active');
+        }
+
+        function handleLogin() {
+            const user = document.getElementById('loginUser').value.trim();
+            const pass = document.getElementById('loginPass').value.trim();
+            
+            if (!user || !pass) {
+                // Shake effect on empty fields
+                document.querySelectorAll('.login-field').forEach(f => {
+                    if (!f.querySelector('input').value.trim()) {
+                        f.style.borderColor = '#ff4444';
+                        f.style.animation = 'shake 0.3s ease';
+                        setTimeout(() => {
+                            f.style.borderColor = '#e0e0e0';
+                            f.style.animation = '';
+                        }, 600);
+                    }
+                });
+                return;
+            }
+
+            // Transition to home
+            const loginScreen = document.querySelector('.login-screen');
+            loginScreen.style.opacity = '0';
+            loginScreen.style.transition = 'opacity 0.3s';
+
+            setTimeout(() => {
+                loginScreen.classList.remove('active');
+                loginScreen.style.opacity = '';
+                loginScreen.style.transition = '';
+
+                const homeScreen = document.querySelector('.home-screen');
+                homeScreen.classList.add('active');
+                homeScreen.style.opacity = '0';
+                homeScreen.style.transition = 'opacity 0.3s';
+                document.querySelector('.navbar').style.display = 'flex';
+
+                setTimeout(() => {
+                    homeScreen.style.opacity = '1';
+                    setTimeout(() => {
+                        homeScreen.style.opacity = '';
+                        homeScreen.style.transition = '';
+                    }, 300);
+                }, 10);
+
+                // Set active nav
+                document.querySelectorAll('.nav-item').forEach((item, i) => {
+                    item.classList.toggle('active', i === 0);
+                });
+            }, 300);
+        }
+
+        function togglePassword() {
+            const input = document.getElementById('loginPass');
+            const btn = document.getElementById('eyeBtn');
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                btn.textContent = '👁️';
+            }
+        }
+
+        function showForgotAlert() {
+            // Simple inline modal for forgot password
+            const overlay = document.createElement('div');
+            overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn 0.2s';
+            overlay.innerHTML = `
+                <div style="background:#fff;border-radius:20px;padding:24px;width:100%;max-width:320px;animation:slideUp 0.3s">
+                    <div style="font-size:32px;text-align:center;margin-bottom:12px;">📧</div>
+                    <div style="font-size:16px;font-weight:700;text-align:center;margin-bottom:8px;">Recuperar contraseña</div>
+                    <div style="font-size:13px;color:#666;text-align:center;margin-bottom:16px;">Ingresa tu correo o DNI para recibir instrucciones.</div>
+                    <input type="text" placeholder="Correo o DNI" style="width:100%;padding:12px;border:1.5px solid #e0e0e0;border-radius:10px;font-size:14px;margin-bottom:12px;box-sizing:border-box;">
+                    <button onclick="this.closest('div[style]').parentElement.remove()" style="width:100%;padding:13px;background:#0066cc;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px;">Enviar instrucciones</button>
+                    <button onclick="this.closest('div[style]').parentElement.remove()" style="width:100%;padding:13px;background:#f0f0f0;color:#333;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;">Cancelar</button>
+                </div>`;
+            document.body.appendChild(overlay);
+            overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+        }
+
+        function showRegisterAlert() {
+            const overlay = document.createElement('div');
+            overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn 0.2s';
+            overlay.innerHTML = `
+                <div style="background:#fff;border-radius:20px;padding:24px;width:100%;max-width:320px;animation:slideUp 0.3s">
+                    <div style="font-size:32px;text-align:center;margin-bottom:12px;">👥</div>
+                    <div style="font-size:16px;font-weight:700;text-align:center;margin-bottom:8px;">Registro de paciente</div>
+                    <div style="font-size:13px;color:#666;text-align:center;margin-bottom:16px;">Para registrarte, acércate a tu centro de salud MINSA más cercano con tu DNI.</div>
+                    <button onclick="this.closest('div[style]').parentElement.remove()" style="width:100%;padding:13px;background:#0066cc;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px;">Entendido</button>
+                </div>`;
+            document.body.appendChild(overlay);
+            overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+        }
+
+        function logout() {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Reset login form
+            const userInput = document.getElementById('loginUser');
+            const passInput = document.getElementById('loginPass');
+            if (userInput) userInput.value = '';
+            if (passInput) { passInput.value = ''; passInput.type = 'password'; }
+            const eyeBtn = document.getElementById('eyeBtn');
+            if (eyeBtn) eyeBtn.textContent = '👁️';
+
+            // Show login
+            document.querySelector('.login-screen').classList.add('active');
+            
+            // Hide navbar
+            document.querySelector('.navbar').style.display = 'none';
+        }
+
+        // ============ TABS FUNCTIONALITY ============
+        function switchMedicineTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.medicines-screen .tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.medicines-screen .tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            const tabElement = document.getElementById(`tab-${tabName}`);
+            if (tabElement) {
+                tabElement.classList.add('active');
+            }
+
+            // Highlight button
+            event.target.classList.add('active');
+        }
+
+        function switchAppointmentTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.appointments-screen .tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.appointments-screen .tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab
+            const tabElement = document.getElementById(`tab-${tabName}`);
+            if (tabElement) {
+                tabElement.classList.add('active');
+            }
+
+            // Highlight button
+            event.target.classList.add('active');
+        }
+
+        // ============ MODAL FUNCTIONS ============
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+            }
+        }
+
+        function closeModal(modalId, event) {
+            if (event && event.target.id !== modalId) return;
+            const modal = document.getElementById(modalId + 'Modal');
+            if (modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+        // ALERT MODALS
+        function showReminderDetail(medicineType) {
+            const modal = document.getElementById('reminderModal');
+            const content = document.getElementById('reminderModalContent');
+            
+            const details = {
+                amoxicilina: {
+                    name: 'Amoxicilina 500mg',
+                    dosage: '1 cápsula',
+                    time: '08:00 a.m.',
+                    frequency: 'Cada 8 horas',
+                    reason: 'Infección bacteriana',
+                    sideEffects: 'Nauseas, alergias'
+                },
+                losartan: {
+                    name: 'Losartán 50mg',
+                    dosage: '1 tableta',
+                    time: '01:00 p.m.',
+                    frequency: 'Una vez al día',
+                    reason: 'Hipertensión',
+                    sideEffects: 'Mareos, cansancio'
+                },
+                paracetamol: {
+                    name: 'Paracetamol 500mg',
+                    dosage: '1 tableta',
+                    time: '08:00 p.m.',
+                    frequency: 'Cada 6 horas',
+                    reason: 'Dolor y fiebre',
+                    sideEffects: 'Ninguno conocido'
+                },
+                ibuprofeno: {
+                    name: 'Ibuprofeno 400mg',
+                    dosage: '1 tableta',
+                    time: '02:00 p.m.',
+                    frequency: 'Según sea necesario',
+                    reason: 'Inflamación',
+                    sideEffects: 'Dolor estomacal'
+                }
+            };
+
+            const med = details[medicineType];
+            content.innerHTML = `
+                <div style="padding-bottom: 20px;">
+                    <div style="font-size: 16px; font-weight: 700; margin-bottom: 10px;">${med.name}</div>
+                    
+                    <div style="background: #f9f9f9; border-radius: 8px; padding: 12px; margin-bottom: 12px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: #999;">Dosis:</span>
+                            <span style="font-weight: 600;">${med.dosage}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: #999;">Hora:</span>
+                            <span style="font-weight: 600; color: #0066cc;">${med.time}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #999;">Frecuencia:</span>
+                            <span style="font-weight: 600;">${med.frequency}</span>
+                        </div>
+                    </div>
+
+                    <div style="background: #f9f9f9; border-radius: 8px; padding: 12px; margin-bottom: 12px;">
+                        <div style="font-size: 12px; font-weight: 700; margin-bottom: 6px; color: #666;">Para:</div>
+                        <div style="font-size: 13px; color: #000;">${med.reason}</div>
+                    </div>
+
+                    <div style="background: #f9f9f9; border-radius: 8px; padding: 12px; margin-bottom: 12px;">
+                        <div style="font-size: 12px; font-weight: 700; margin-bottom: 6px; color: #666;">Efectos secundarios:</div>
+                        <div style="font-size: 13px; color: #000;">${med.sideEffects}</div>
+                    </div>
+
+                    <button class="modal-action-btn" onclick="closeReminderModal()">Listo</button>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        function closeReminderModal(event) {
+            if (event && event.target.id !== 'reminderModal') return;
+            document.getElementById('reminderModal').classList.remove('active');
+        }
+
+        function showNoticeDetail(noticeType) {
+            const modal = document.getElementById('noticeModal');
+            const content = document.getElementById('noticeModalContent');
+            
+            const details = {
+                expiring: {
+                    title: 'Medicamento por vencer',
+                    icon: '⚠️',
+                    medicine: 'Ibuprofeno 400mg',
+                    message: 'Vencerá en 5 días',
+                    expiry: '18/05/2026',
+                    action: 'Reponer medicamento'
+                },
+                appointment: {
+                    title: 'Cita médica mañana',
+                    icon: '📅',
+                    specialty: 'Cardiología',
+                    doctor: 'Dr. Juan Pérez',
+                    date: '20 de mayo',
+                    time: '09:00 a.m.',
+                    action: 'Ver detalles de la cita'
+                }
+            };
+
+            const notice = details[noticeType];
+            let html = `<div style="padding-bottom: 20px;">`;
+            
+            if (noticeType === 'expiring') {
+                html += `
+                    <div style="font-size: 16px; font-weight: 700; margin-bottom: 10px;">${notice.title}</div>
+                    <div style="background: #fff4e6; border-radius: 8px; padding: 12px; margin-bottom: 12px; text-align: center;">
+                        <div style="font-size: 32px; margin-bottom: 8px;">${notice.icon}</div>
+                        <div style="font-size: 14px; font-weight: 700; margin-bottom: 6px;">${notice.medicine}</div>
+                        <div style="font-size: 12px; color: #ff9800;">${notice.message}</div>
+                        <div style="font-size: 11px; color: #999; margin-top: 6px;">Vence: ${notice.expiry}</div>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div style="font-size: 16px; font-weight: 700; margin-bottom: 10px;">${notice.title}</div>
+                    <div style="background: #e6f0ff; border-radius: 8px; padding: 12px; margin-bottom: 12px;">
+                        <div style="font-size: 32px; text-align: center; margin-bottom: 8px;">${notice.icon}</div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: #999;">Especialidad:</span>
+                            <span style="font-weight: 600;">${notice.specialty}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: #999;">Doctor:</span>
+                            <span style="font-weight: 600;">${notice.doctor}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: #999;">Fecha:</span>
+                            <span style="font-weight: 600;">${notice.date}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: #999;">Hora:</span>
+                            <span style="font-weight: 600; color: #0066cc;">${notice.time}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            html += `<button class="modal-action-btn" onclick="closeNoticeModal()">Listo</button></div>`;
+            content.innerHTML = html;
+            modal.classList.add('active');
+        }
+
+        function closeNoticeModal(event) {
+            if (event && event.target.id !== 'noticeModal') return;
+            document.getElementById('noticeModal').classList.remove('active');
+        }
+
+        function showAllReminders() {
+            const modal = document.getElementById('allRemindersModal');
+            modal.classList.add('active');
+        }
+
+        function closeAllRemindersModal(event) {
+            if (event && event.target.id !== 'allRemindersModal') return;
+            document.getElementById('allRemindersModal').classList.remove('active');
+        }
+
+        // PROFILE MODALS
+        function openEditProfile() {
+            openModal('personalData');
+        }
+
+        function openPersonalData() {
+            openModal('personalData');
+        }
+
+        function openHealthInfo() {
+            openModal('healthInfo');
+        }
+
+        function openNotifications() {
+            openModal('notifications');
+        }
+
+        function openSecurity() {
+            openModal('security');
+        }
+
+        function openPreferences() {
+            openModal('preferences');
+        }
+
+        function openHelpCenter() {
+            openModal('helpCenter');
+        }
+
+        function openContact() {
+            openModal('contact');
+        }
+
+        function openTerms() {
+            openModal('terms');
+        }
+
+        function openAbout() {
+            openModal('about');
+        }
+
+        function changePassword() {
+            alert('Función: Cambiar contraseña');
+        }
+
+        function twoFactorAuth() {
+            alert('Función: Autenticación de dos factores');
+        }
+
+        function viewSessions() {
+            alert('Función: Ver sesiones activas');
+        }
+
+        // ============ NEW APPOINTMENT MODAL ============
+        function openNewAppointmentModal() {
+            document.getElementById('newAppointmentModal').classList.add('active');
+        }
+
+        function closeNewAppointmentModal(event) {
+            if (event && event.target.id !== 'newAppointmentModal') return;
+            document.getElementById('newAppointmentModal').classList.remove('active');
+        }
+
+        function confirmNewAppointment() {
+            const modal = document.getElementById('newAppointmentModal');
+            const selects = modal.querySelectorAll('select');
+            const inputs = modal.querySelectorAll('input[type="date"], input[type="time"]');
+
+            const specialty = selects[0].value;
+            const doctor = selects[1].value;
+            const center = selects[2].value;
+            const date = inputs[0].value;
+            const time = inputs[1].value;
+
+            if (!specialty || specialty.startsWith('--') || !doctor || doctor.startsWith('--') || !date || !time) {
+                // Highlight missing
+                selects.forEach(s => {
+                    if (!s.value || s.value.startsWith('--')) s.style.borderColor = '#ff4444';
+                    else s.style.borderColor = '#e0e0e0';
+                });
+                inputs.forEach(i => {
+                    if (!i.value) i.style.borderColor = '#ff4444';
+                    else i.style.borderColor = '#e0e0e0';
+                });
+                return;
+            }
+
+            // Format date for display
+            const dateObj = new Date(date + 'T00:00:00');
+            const months = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+            const day = dateObj.getDate();
+            const month = months[dateObj.getMonth()];
+            const year = dateObj.getFullYear();
+
+            const [hh, mm] = time.split(':');
+            const hNum = parseInt(hh);
+            const timeStr = `${hNum > 12 ? hNum - 12 : hNum}:${mm} ${hNum >= 12 ? 'PM' : 'AM'}`;
+
+            const specialtyIcons = {
+                'Cardiología': '❤️', 'Neumología': '🫁', 'Oftalmología': '👁️',
+                'Dermatología': '🧴', 'Neurología': '🧠', 'Pediatría': '👶', 'Medicina General': '🩺'
+            };
+            const icon = specialtyIcons[specialty] || '🏥';
+            const iconClass = ['Cardiología'].includes(specialty) ? 'cardiology' :
+                              ['Neumología'].includes(specialty) ? 'neurology' : 'ophthalmology';
+
+            // Add to upcoming list
+            const upcomingList = document.getElementById('tab-proximas').querySelector('.appointments-section');
+            const cardHtml = `
+                <div class="appointment-card-detailed" style="animation: slideUp 0.3s ease;">
+                    <div class="appointment-specialty-icon ${iconClass}">${icon}</div>
+                    <div class="appointment-card-detailed-info">
+                        <div class="appointment-specialty">${specialty}</div>
+                        <div class="appointment-doctor">${doctor}</div>
+                        <div class="appointment-health-center">${center || 'Centro de Salud MINSA'}</div>
+                    </div>
+                    <div class="appointment-status-badge pending">Pendiente</div>
+                </div>
+                <div class="appointment-details-row">
+                    <span>📅 ${day} ${month} ${year}</span>
+                    <span>⏰ ${timeStr}</span>
+                </div>`;
+
+            const infoBanner = upcomingList.querySelector('.info-banner');
+            infoBanner.insertAdjacentHTML('beforebegin', cardHtml);
+
+            // Reset form
+            modal.querySelectorAll('select').forEach(s => { s.selectedIndex = 0; s.style.borderColor = '#e0e0e0'; });
+            modal.querySelectorAll('input').forEach(i => { i.value = ''; i.style.borderColor = '#e0e0e0'; });
+            modal.querySelectorAll('textarea').forEach(t => t.value = '');
+
+            modal.classList.remove('active');
+
+            // Show success toast
+            const toast = document.createElement('div');
+            toast.style.cssText = 'position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#00a896;color:#fff;padding:12px 20px;border-radius:20px;font-size:13px;font-weight:700;z-index:9999;animation:slideUp 0.3s ease;white-space:nowrap;';
+            toast.textContent = '✅ Cita agendada correctamente';
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Login screen is active, navbar hidden
+            document.querySelector('.navbar').style.display = 'none';
+        });
+
+        function updateNavbarActiveState() {
+            const activeScreen = document.querySelector('.screen.active');
+            if (!activeScreen) return;
+            const classList = Array.from(activeScreen.classList);
+            const screenClass = classList.find(c => c.endsWith('-screen') && c !== 'screen');
+            if (!screenClass) return;
+            const screenName = screenClass.replace('-screen', '');
+            document.querySelectorAll('.nav-item').forEach((item, index) => {
+                item.classList.remove('active');
+                const navNames = ['home', 'medicines', 'appointments', 'alerts', 'profile'];
+                if (navNames[index] === screenName) item.classList.add('active');
+            });
+        }
+
+        // Update navbar state when clicking nav items
+        document.querySelectorAll('.nav-item').forEach((item, index) => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+
+        // Smooth scroll for content areas
+        document.querySelectorAll('.screen-content').forEach(content => {
+            content.addEventListener('scroll', function() {
+                // Add subtle scroll effect if needed
+            });
+        });
+
+        // Add touch feedback for better mobile feel
+        document.querySelectorAll('button, .stat-card, .medicine-item, .medicine-detailed-item, .appointment-card, .appointment-card-detailed, .alert-item, .reminder-card, .notice-card').forEach(element => {
+            element.addEventListener('touchstart', function() {
+                this.style.opacity = '0.7';
+            });
+            element.addEventListener('touchend', function() {
+                this.style.opacity = '1';
+            });
+        });
+
+        // Close modals when clicking outside
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
